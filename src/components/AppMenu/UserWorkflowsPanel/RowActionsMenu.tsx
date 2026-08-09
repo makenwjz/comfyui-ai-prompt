@@ -13,7 +13,7 @@ import { useAnchoredMenuPosition } from '@/hooks/useAnchoredMenuPosition';
 export function RowActionsMenu({
   items,
   triggerIcon,
-  ariaLabel = 'Workflow actions',
+  ariaLabel = '工作流操作',
   triggerClassName = 'bg-transparent hover:bg-white/10 text-slate-400',
 }: {
   items: ContextMenuItemDefinition[];

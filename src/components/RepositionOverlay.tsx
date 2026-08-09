@@ -855,13 +855,13 @@ export function RepositionOverlay({
         actions={[
           {
             key: "cancel",
-            label: "Cancel",
+            label: '取消',
             onClick: onCancel,
             variant: "secondary"
           },
           {
             key: "done",
-            label: "Done",
+            label: '完成',
             onClick: handleDone,
             variant: "primary"
           }

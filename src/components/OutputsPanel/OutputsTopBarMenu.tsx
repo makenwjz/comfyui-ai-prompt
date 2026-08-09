@@ -95,7 +95,7 @@ export function OutputsTopBarMenu({
       <ContextMenuButton
         buttonRef={buttonRef}
         onClick={onToggle}
-        ariaLabel="Outputs options"
+        ariaLabel="输出选项"
         className={`transition-colors ${appChromeIconButtonBareClassName}`}
       />
       {!open ? null : (
@@ -108,26 +108,26 @@ export function OutputsTopBarMenu({
             items={[
               {
                 key: 'go-to-workflow',
-                label: 'Workflow Panel',
+                label: '工作流面板',
                 icon: <ArrowRightIcon className="w-3 h-3" />,
                 onClick: handleGoToWorkflowClick
               },
               {
                 key: 'select',
-                label: 'Select',
+                label: '选择',
                 icon: <CheckIcon className="w-4 h-4" />,
                 onClick: handleToggleSelectionClick
               },
               {
                 key: 'search',
-                label: 'Search',
+                label: '搜索',
                 icon: <SearchIcon className="w-4 h-4" />,
                 onClick: handleSearchClick,
                 hidden: searchOpen
               },
               {
                 key: 'new-folder',
-                label: 'New Folder',
+                label: '新建文件夹',
                 icon: <FolderIcon className="w-4 h-4" />,
                 onClick: handleNewFolderClick
               },
@@ -160,19 +160,19 @@ export function OutputsTopBarMenu({
       {deleteRejectedOpen && (
         <Dialog
           onClose={() => setDeleteRejectedOpen(false)}
-          title="Delete rejected?"
+          title="删除已拒绝项？"
           description={`This will permanently delete ${rejectedHere.length} rejected ${
             rejectedHere.length === 1 ? 'output' : 'outputs'
           } from the server. This cannot be undone.`}
           zIndex={1800}
           actions={[
             {
-              label: 'Cancel',
+              label: '取消',
               onClick: () => setDeleteRejectedOpen(false),
               variant: 'secondary'
             },
             {
-              label: 'Delete',
+              label: '删除',
               autoFocus: true,
               onClick: confirmDeleteRejected,
               variant: 'danger'

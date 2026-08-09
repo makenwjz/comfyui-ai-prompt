@@ -25,20 +25,20 @@ export function DeleteNodeModal({
   const actions: ActionItem[] = [];
   if (hasConnections) {
     actions.push({
-      label: 'Delete & Reconnect',
+      label: '删除并重连',
       onClick: () => onDelete(true),
       variant: 'danger'
     });
   }
   actions.push(
     {
-      label: hasConnections ? 'Delete & Disconnect' : 'Delete',
+      label: hasConnections ? 'Delete & Disconnect' : '删除',
       onClick: () => onDelete(false),
       variant: 'danger',
       className: hasConnections ? 'bg-red-500/15 text-red-300 hover:bg-red-500/20' : undefined
     },
     {
-      label: 'Cancel',
+      label: '取消',
       onClick: onCancel,
       variant: 'secondary',
       className: 'w-full'
@@ -48,7 +48,7 @@ export function DeleteNodeModal({
   return createPortal(
     <Dialog
       onClose={onCancel}
-      title="Delete node"
+      title="删除节点"
       description={
         <>
           Delete <span className="font-medium text-slate-100">{displayName}</span> (#{nodeId})?

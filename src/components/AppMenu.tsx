@@ -74,15 +74,15 @@ async function waitForServerToReturn(timeoutMs = 45000): Promise<void> {
     await sleep(1000);
   }
 
-  throw new Error('ComfyUI did not come back online in time.');
+  throw new Error('ComfyUI 未及时恢复在线。');
 }
 
 function ServerRestartOverlay() {
   return (
     <BackendStatusOverlay
-      eyebrow="Server Restart"
-      title="Restarting ComfyUI"
-      message="Waiting for the backend to come back online. The app will refresh automatically as soon as it reconnects."
+      eyebrow='服务器重启'
+      title="正在重启 ComfyUI"
+      message='正在等待后端恢复。重新连接后应用将自动刷新。'
     />
   );
 }
@@ -266,7 +266,7 @@ export function AppMenu({
       onClose();
       vibrate(10);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load workflow');
+      setError(err instanceof Error ? err.message : '加载工作流失败');
     } finally {
       setLoading(false);
     }
@@ -281,7 +281,7 @@ export function AppMenu({
       onClose();
       vibrate(10);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load template');
+      setError(err instanceof Error ? err.message : '加载模板失败');
     } finally {
       setLoading(false);
     }
@@ -307,7 +307,7 @@ export function AppMenu({
       onClose();
       vibrate(10);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load workflow from file');
+      setError(err instanceof Error ? err.message : '从文件加载工作流失败');
     } finally {
       setLoading(false);
     }
@@ -327,11 +327,11 @@ export function AppMenu({
       store.setSavingSessionId(savingId);
       let workflowForPersistence = getWorkflowForPersistence(workflow);
       if (!workflowForPersistence) {
-        throw new Error('Unable to save: embedded workflow is unavailable.');
+        throw new Error('无法保存：内嵌工作流不可用。');
       }
       if (useGenerationSettingsStore.getState().obfuscateSharedInputPaths) {
         const nodeTypes = useWorkflowStore.getState().nodeTypes;
-        if (!nodeTypes) throw new Error('Unable to hide input paths: node definitions are unavailable.');
+        if (!nodeTypes) throw new Error('无法隐藏输入路径：节点定义不可用。');
         workflowForPersistence = await obfuscateWorkflowInputPaths(workflowForPersistence, nodeTypes);
       }
       await saveUserWorkflow(finalFilename, workflowForPersistence);
@@ -340,7 +340,7 @@ export function AppMenu({
       onClose();
       vibrate(10);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to save workflow');
+      setError(err instanceof Error ? err.message : '保存工作流失败');
     } finally {
       setLoading(false);
       // Only clear if this save still owns the spinner — a newer save started
@@ -368,7 +368,7 @@ export function AppMenu({
     if (saveFilenameInput.trim()) {
       performSave(saveFilenameInput);
     } else {
-      setError('Please enter a filename.');
+      setError('请输入文件名。');
     }
   };
 
@@ -383,13 +383,13 @@ export function AppMenu({
     if (useGenerationSettingsStore.getState().obfuscateSharedInputPaths) {
       const nodeTypes = useWorkflowStore.getState().nodeTypes;
       if (!nodeTypes) {
-        setError('Unable to hide input paths: node definitions are unavailable.');
+        setError('无法隐藏输入路径：节点定义不可用。');
         return;
       }
       try {
         workflowForPersistence = await obfuscateWorkflowInputPaths(workflowForPersistence, nodeTypes);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Unable to hide input paths.');
+        setError(err instanceof Error ? err.message : '无法隐藏输入路径。');
         return;
       }
     }
@@ -414,17 +414,17 @@ export function AppMenu({
 
       // Validate basic structure
       if (!data.nodes || !Array.isArray(data.nodes)) {
-        throw new Error('Invalid workflow: missing nodes array');
+        throw new Error('无效工作流：缺少节点数组');
       }
 
       const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      loadWorkflow(data, `Pasted workflow (${timestamp})`);
+      loadWorkflow(data, `粘贴的工作流（${timestamp}）`);
       setError(null);
       onClose();
       vibrate(10);
       setPastedJson('');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to parse JSON');
+      setError(err instanceof Error ? err.message : 'JSON 解析失败');
     }
   };
 
@@ -452,7 +452,7 @@ export function AppMenu({
     } catch (err) {
       setRestartingServer(false);
       useConnectionStatusStore.getState().setServerRestarting(false);
-      setError(err instanceof Error ? err.message : 'Failed to restart server');
+      setError(err instanceof Error ? err.message : '重启服务器失败');
     }
   };
 
@@ -569,12 +569,12 @@ export function AppMenu({
         // Above the menu SlidePanel (z-2300), covering the whole viewport.
         zIndex={2700}
         fullscreen
-        title="Restart ComfyUI?"
-        description="This will interrupt any running jobs and briefly disconnect the mobile UI."
+        title="重启 ComfyUI？"
+        description='这将中断正在运行的任务，并短暂断开移动端连接。'
         actions={[
-          { label: 'Cancel', onClick: () => setRestartConfirmOpen(false) },
+          { label: '取消', onClick: () => setRestartConfirmOpen(false) },
           {
-            label: 'Restart',
+            label: '重启',
             variant: 'danger',
             autoFocus: true,
             onClick: () => { void performServerRestart(); },

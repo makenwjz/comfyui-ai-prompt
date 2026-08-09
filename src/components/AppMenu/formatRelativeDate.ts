@@ -9,7 +9,7 @@ export function formatRelativeDate(timestamp: number): string {
   const yy = String(date.getFullYear()).slice(-2);
   const dateStr = `${mm}/${dd}/${yy}`;
 
-  if (diffDays === 0) return `${dateStr} (Today)`;
-  if (diffDays === 1) return `${dateStr} (Yesterday)`;
-  return `${dateStr} (${diffDays} days ago)`;
+  if (diffDays === 0) return `${dateStr}（今天）`;
+  if (diffDays === 1) return `${dateStr}（昨天）`;
+  return `${dateStr} (${diffDays} 天前)`;
 }

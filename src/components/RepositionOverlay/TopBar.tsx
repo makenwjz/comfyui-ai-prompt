@@ -39,7 +39,7 @@ export function RepositionOverlayTopBar({
             <button
               type="button"
               className="w-8 h-8 flex items-center justify-center"
-              aria-label="Highlight node connections"
+              aria-label="高亮节点连接"
               aria-pressed={connectionHighlightEnabled}
               onClick={onToggleConnections}
             >

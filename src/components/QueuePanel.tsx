@@ -360,7 +360,7 @@ export const QueuePanel = memo(function QueuePanel({ visible, onImageClick }: Qu
     if (!workflow) return;
     const text = JSON.stringify(workflow, null, 2);
     const copied = await copyTextToClipboard(text);
-    setToastMessage(copied ? 'Copied to clipboard' : 'Failed to copy');
+    setToastMessage(copied ? 'Copied to clipboard' : '复制失败');
     setTimeout(() => setToastMessage(null), 2000);
   };
 
@@ -737,7 +737,7 @@ export const QueuePanel = memo(function QueuePanel({ visible, onImageClick }: Qu
       setToastMessage('Re-enqueued stopped prompt');
       setTimeout(() => setToastMessage(null), 2000);
     } catch (err) {
-      setToastMessage(err instanceof Error ? err.message : 'Failed to re-enqueue prompt');
+      setToastMessage(err instanceof Error ? err.message : '重新排队提示词失败');
       setTimeout(() => setToastMessage(null), 2500);
     }
   };
@@ -762,7 +762,7 @@ export const QueuePanel = memo(function QueuePanel({ visible, onImageClick }: Qu
       setToastMessage(`Restored ${recoverableJobIds.length} lost queued job${recoverableJobIds.length === 1 ? '' : 's'}`);
       setTimeout(() => setToastMessage(null), 2000);
     } catch (err) {
-      setToastMessage(err instanceof Error ? err.message : 'Failed to restore lost queued jobs');
+      setToastMessage(err instanceof Error ? err.message : '恢复丢失的排队任务失败');
       setTimeout(() => setToastMessage(null), 2500);
     }
   };
@@ -782,13 +782,13 @@ export const QueuePanel = memo(function QueuePanel({ visible, onImageClick }: Qu
           {recoverableJobIds.length > 0 && (
             <div className={`mx-auto w-full ${wideStackedLayout ? 'max-w-full' : 'max-w-3xl'}`}>
               <div className="relative mx-4 mt-4 rounded-lg border border-cyan-400/30 bg-cyan-950/55 px-3 py-3 text-sm text-slate-100">
-                <div className="pr-8 font-semibold text-cyan-200">Lost queued jobs found</div>
+                <div className="pr-8 font-semibold text-cyan-200">发现丢失的排队任务</div>
                 {/* Dismissal discards the shadow records for these jobs (not just
                     this render's banner), so it can't come back for the same lost
                     jobs on the next reload. */}
                 <button
                   type="button"
-                  aria-label="Dismiss lost jobs banner"
+                  aria-label="关闭丢失任务提示"
                   className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-lg text-slate-300 transition-colors hover:bg-white/10 hover:text-slate-100"
                   onClick={discardRecoverableJobs}
                 >

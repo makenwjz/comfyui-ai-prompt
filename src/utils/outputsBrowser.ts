@@ -84,7 +84,7 @@ export interface DisplayCrumb extends Crumb {
 
 /** Build the breadcrumb trail (root + each folder segment) for a browse location. */
 export function buildBreadcrumbs(source: AssetSource, folder: string | null): Crumb[] {
-  const rootName = source === 'output' ? 'Outputs' : source === 'input' ? 'Inputs' : 'Temp';
+  const rootName = source === 'output' ? '输出' : source === 'input' ? '输入' : 'Temp';
   const crumbs: Crumb[] = [{ name: rootName, path: null }];
   if (folder) {
     const parts = folder.split('/');

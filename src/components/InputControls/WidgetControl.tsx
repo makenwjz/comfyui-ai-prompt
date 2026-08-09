@@ -297,7 +297,7 @@ export function WidgetControl({
         <div className="lm-lora-strengths flex flex-col gap-2">
           <NumberControl
             containerClass="space-y-0"
-            name={showClip ? "Model strength" : "Strength"}
+            name={showClip ? "Model strength" : '强度'}
             value={Number(loraValue.strength)}
             options={{ min: -10, max: 10, step: 0.01 }}
             onChange={(val) => handleEntryChange({ strength: val })}
@@ -403,7 +403,7 @@ export function WidgetControl({
         {allowStrength && (
           <NumberControl
             containerClass="space-y-0"
-            name="Strength"
+            name='强度'
             value={Number(triggerValue.strength ?? 1)}
             options={{ min: 0, max: 10, step: 0.01 }}
             onChange={(val) => handleEntryChange({ strength: val })}
@@ -501,7 +501,7 @@ export function WidgetControl({
 
         <div className="power-lora-strengths flex flex-col">
           <label className="block text-sm font-medium text-slate-300 ml-1">
-            {showSeparate ? "Model strength" : "Strength"}
+            {showSeparate ? "Model strength" : '强度'}
           </label>
           <div className="power-lora-strength-row flex items-center gap-3">
             <div className="power-lora-strength-input flex-grow">
@@ -621,7 +621,7 @@ export function WidgetControl({
             <div
               id={`widget-error-icon-${name}`}
               className="text-red-500"
-              title="Error in this input"
+              title="此输入有错误"
             >
               <WarningTriangleIcon className="w-3.5 h-3.5" />
             </div>
@@ -649,7 +649,7 @@ export function WidgetControl({
             ? value || "Select..."
             : value !== undefined && value !== null
               ? String(value)
-              : "Empty"}
+              : '空'}
         </div>
       </div>
 

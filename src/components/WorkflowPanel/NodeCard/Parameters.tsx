@@ -551,6 +551,18 @@ export function NodeCardParameters({
       }
     } else {
       onUpdateNodeWidget(widget.widgetIndex, newValue, widget.name);
+      console.debug(
+        '[Parameters] widget change: name=',
+        widget.name,
+        'type=',
+        widget.type,
+        'kind=',
+        modelWidgetKind(widget.name),
+        'valueType=',
+        typeof newValue,
+        'value=',
+        typeof newValue === 'string' ? newValue.slice(0, 60) : JSON.stringify(newValue)?.slice(0, 60),
+      );
       // Auto-append the chosen LoRA's trigger words (sibling <name>.txt) to the
       // workflow's positive prompt, when the LoRA is picked from a combo widget.
       if (

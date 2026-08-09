@@ -10,7 +10,7 @@ export function MenuButton({ onClick }: MenuButtonProps) {
     <button
       type="button"
       onClick={onClick}
-      aria-label="Menu"
+      aria-label="菜单"
       className={`w-10 h-10 flex items-center justify-center rounded-lg transition-colors ${appChromeIconButtonBareClassName}`}
     >
       <MenuIcon className="w-6 h-6" />

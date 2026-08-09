@@ -112,11 +112,11 @@ export function WorkflowTopBarControls() {
       store.setSavingSessionId(savingId);
       let workflowForPersistence = getWorkflowForPersistence(workflow);
       if (!workflowForPersistence) {
-        throw new Error('Unable to save: embedded workflow is unavailable.');
+        throw new Error('无法保存：内嵌工作流不可用。');
       }
       if (useGenerationSettingsStore.getState().obfuscateSharedInputPaths) {
         const nodeTypes = useWorkflowStore.getState().nodeTypes;
-        if (!nodeTypes) throw new Error('Unable to hide input paths: node definitions are unavailable.');
+        if (!nodeTypes) throw new Error('无法隐藏输入路径：节点定义不可用。');
         workflowForPersistence = await obfuscateWorkflowInputPaths(workflowForPersistence, nodeTypes);
       }
       await saveUserWorkflow(finalFilename, workflowForPersistence);
@@ -125,7 +125,7 @@ export function WorkflowTopBarControls() {
       setSaveAsOpen(false);
       setActionsOpen(false);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to save workflow');
+      setError(err instanceof Error ? err.message : '保存工作流失败');
     } finally {
       setLoading(false);
       // Only clear if this save still owns the spinner — a newer save started
@@ -225,7 +225,7 @@ export function WorkflowTopBarControls() {
       }
       setActionsOpen(false);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to complete action');
+      setError(err instanceof Error ? err.message : '操作失败');
     } finally {
       setLoading(false);
     }
@@ -312,7 +312,7 @@ export function WorkflowTopBarControls() {
             <div className="max-h-[60vh] overflow-y-auto">
               <WorkflowActionButton
                 icon={<SaveDiskIcon className="w-4 h-4 text-slate-400" />}
-                label="Save"
+                label='保存'
                 onClick={() => {
                   if (!workflow) return;
                   if (!currentFilename) {
@@ -424,7 +424,7 @@ export function WorkflowTopBarControls() {
                 onClick={() => {
                   const next = saveAsFilename.trim();
                   if (!next) {
-                    setError('Please enter a filename.');
+                    setError('请输入文件名。');
                     return;
                   }
                   void performSave(next);
@@ -441,11 +441,11 @@ export function WorkflowTopBarControls() {
       {dirtyConfirmAction && createPortal(
         <Dialog
           onClose={() => setDirtyConfirmAction(null)}
-          title="Unsaved changes"
+          title="未保存的更改"
           description="You have unsaved changes in the current workflow. Continue without saving?"
           actions={[
             {
-              label: 'Cancel',
+              label: '取消',
               onClick: () => setDirtyConfirmAction(null),
               variant: 'secondary'
             },
@@ -454,7 +454,7 @@ export function WorkflowTopBarControls() {
                 ? 'Discard changes'
                 : dirtyConfirmAction === 'reload'
                   ? 'Reload anyway'
-                  : 'Continue',
+                  : '继续',
               onClick: () => { void handleDirtyConfirmContinue(dirtyConfirmAction); },
               variant: 'danger'
             }

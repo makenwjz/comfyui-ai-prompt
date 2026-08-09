@@ -78,10 +78,10 @@ export function FeedbackDialog({ systemStats, workflow, onClose }: FeedbackDialo
     return (
       <Dialog
         onClose={onClose}
-        title="Thanks for the feedback!"
+        title="感谢您的反馈！"
         description={
           <div className="space-y-3">
-            <p>Your feedback was submitted as a GitHub issue.</p>
+            <p>您的反馈已作为 GitHub issue 提交。</p>
             <a
               href={submit.url}
               target="_blank"
@@ -92,7 +92,7 @@ export function FeedbackDialog({ systemStats, workflow, onClose }: FeedbackDialo
             </a>
           </div>
         }
-        actions={[{ label: 'Close', onClick: onClose, variant: 'primary' }]}
+        actions={[{ label: '关闭', onClick: onClose, variant: 'primary' }]}
       />
     );
   }
@@ -113,7 +113,7 @@ export function FeedbackDialog({ systemStats, workflow, onClose }: FeedbackDialo
     return (
       <Dialog
         onClose={onClose}
-        title="Send Feedback"
+        title="发送反馈"
         description={
           <div className="space-y-3">
             <p>
@@ -123,7 +123,7 @@ export function FeedbackDialog({ systemStats, workflow, onClose }: FeedbackDialo
             <p>{fallbackLink}</p>
           </div>
         }
-        actions={[{ label: 'Close', onClick: onClose, variant: 'secondary' }]}
+        actions={[{ label: '关闭', onClick: onClose, variant: 'secondary' }]}
       />
     );
   }
@@ -131,7 +131,7 @@ export function FeedbackDialog({ systemStats, workflow, onClose }: FeedbackDialo
   return createPortal(
     <div className="fixed inset-x-0 top-0 z-[2600] h-[100dvh] bg-slate-950 text-slate-100 flex flex-col safe-area-top">
       <FullscreenModalHeader
-        title="Send Feedback"
+        title="发送反馈"
         onClose={onClose}
         closeDisabled={isSubmitting}
       />
@@ -143,25 +143,25 @@ export function FeedbackDialog({ systemStats, workflow, onClose }: FeedbackDialo
           </p>
 
           <label className="block">
-            <span className={FIELD_LABEL_CLASS}>Title</span>
+            <span className={FIELD_LABEL_CLASS}>标题</span>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               maxLength={200}
-              placeholder="Short summary"
+              placeholder="简短摘要"
               className={INPUT_CLASS}
             />
           </label>
 
           <label className="block">
-            <span className={FIELD_LABEL_CLASS}>Description</span>
+            <span className={FIELD_LABEL_CLASS}>描述</span>
             <textarea
               value={body}
               onChange={(e) => setBody(e.target.value)}
               maxLength={8000}
               rows={5}
-              placeholder="What happened? What were you trying to do? Steps to reproduce if it's a bug."
+              placeholder="发生了什么？您在尝试做什么？如果是 Bug，请提供复现步骤。"
               className={`${INPUT_CLASS} resize-y`}
             />
           </label>
@@ -175,7 +175,7 @@ export function FeedbackDialog({ systemStats, workflow, onClose }: FeedbackDialo
               value={contact}
               onChange={(e) => setContact(e.target.value)}
               maxLength={200}
-              placeholder="GitHub @username or email if you'd like a reply"
+              placeholder="如需回复，请提供 GitHub @用户名或邮箱"
               className={INPUT_CLASS}
             />
             <span className={`block mt-1 text-xs ${menuMutedTextClassName}`}>

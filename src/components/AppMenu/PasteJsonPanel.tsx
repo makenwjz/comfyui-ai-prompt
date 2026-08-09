@@ -29,7 +29,7 @@ export function PasteJsonPanel({
 }: PasteJsonPanelProps) {
   return (
     <div className="flex flex-col h-full">
-      <MenuSubPageHeader title="Paste JSON" onBack={onBack} />
+      <MenuSubPageHeader title="粘贴 JSON" onBack={onBack} />
       <MenuErrorNotice error={error} onDismiss={onDismissError} />
 
       <div className="flex-1 flex flex-col space-y-4">

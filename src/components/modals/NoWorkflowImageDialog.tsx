@@ -16,13 +16,13 @@ export function NoWorkflowImageDialog() {
   return (
     <Dialog
       onClose={dismiss}
-      title="No workflow in this image"
+      title="此图像中没有工作流"
       description={
         filename
           ? `“${filename}” doesn’t contain an embedded workflow to load. It may have been stripped, or saved by a tool that doesn’t embed one.`
           : "This image doesn’t contain an embedded workflow to load. It may have been stripped, or saved by a tool that doesn’t embed one."
       }
-      actions={[{ label: 'Dismiss', onClick: dismiss, variant: 'primary', autoFocus: true }]}
+      actions={[{ label: '关闭', onClick: dismiss, variant: 'primary', autoFocus: true }]}
     />
   );
 }

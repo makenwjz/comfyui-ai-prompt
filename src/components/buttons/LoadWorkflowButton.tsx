@@ -11,7 +11,7 @@ export function LoadWorkflowButton({ onClick, progress }: LoadWorkflowButtonProp
   return (
     <OverlayCircleButton
       onClick={onClick}
-      ariaLabel="Load workflow"
+      ariaLabel="加载工作流"
       disabled={isLoading}
       className="relative text-white"
       icon={(

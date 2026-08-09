@@ -41,7 +41,7 @@ export function MenuAboutSection({
         className={menuSectionHeaderClassName}
         aria-expanded={open}
       >
-        <span>About</span>
+        <span>关于</span>
         <CaretDownIcon className={`${menuChevronClassName} ${open ? 'rotate-0' : '-rotate-90'}`} />
       </button>
       <CollapsibleMenuSection open={open}>
@@ -52,7 +52,7 @@ export function MenuAboutSection({
             className={menuSurfaceButtonClassName}
           >
             <MegaphoneIcon className={menuIconClassName} />
-            <span className={menuTextClassName}>Send Feedback</span>
+            <span className={menuTextClassName}>发送反馈</span>
             <span className={menuArrowClassName}>&rarr;</span>
           </button>
 
@@ -63,7 +63,7 @@ export function MenuAboutSection({
             className={menuSurfaceButtonClassName}
           >
             <GithubIcon className={menuIconClassName} />
-            <span className={menuTextClassName}>Open in GitHub</span>
+            <span className={menuTextClassName}>在 GitHub 中打开</span>
             <ExternalLinkIcon className={menuExternalIconClassName} />
           </a>
 
@@ -72,7 +72,7 @@ export function MenuAboutSection({
             className={menuSurfaceButtonClassName}
           >
             <InfoCircleOutlineIcon className={menuIconClassName} />
-            <span className={menuTextClassName}>Icon Legend</span>
+            <span className={menuTextClassName}>图标图例</span>
             <span className={menuArrowClassName}>&rarr;</span>
           </button>
 
@@ -83,7 +83,7 @@ export function MenuAboutSection({
             className={menuSurfaceButtonClassName}
           >
             <BookIcon className={menuIconClassName} />
-            <span className={menuTextClassName}>User Manual</span>
+            <span className={menuTextClassName}>使用手册</span>
             <ExternalLinkIcon className={menuExternalIconClassName} />
           </a>
         </div>

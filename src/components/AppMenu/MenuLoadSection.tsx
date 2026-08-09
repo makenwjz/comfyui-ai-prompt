@@ -50,7 +50,7 @@ export function MenuLoadSection({
         className={menuSectionHeaderClassName}
         aria-expanded={open}
       >
-        <span>Load Workflow</span>
+        <span>加载工作流</span>
         <CaretDownIcon className={`${menuChevronClassName} ${open ? 'rotate-0' : '-rotate-90'}`} />
       </button>
       <CollapsibleMenuSection open={open}>
@@ -60,7 +60,7 @@ export function MenuLoadSection({
             className={menuSurfaceButtonClassName}
           >
             <ClockIcon className={menuIconClassName} />
-            <span className={menuTextClassName}>Recent</span>
+            <span className={menuTextClassName}>最近</span>
             <span className={menuArrowClassName}>&rarr;</span>
           </button>
 
@@ -69,7 +69,7 @@ export function MenuLoadSection({
             className={menuSurfaceButtonClassName}
           >
             <WorkflowIcon className={menuIconClassName} />
-            <span className={menuTextClassName}>My Workflows</span>
+            <span className={menuTextClassName}>我的工作流</span>
             <span className={menuArrowClassName}>&rarr;</span>
           </button>
 
@@ -78,7 +78,7 @@ export function MenuLoadSection({
             className={menuSurfaceButtonClassName}
           >
             <TemplateIcon className={menuIconClassName} />
-            <span className={menuTextClassName}>Templates</span>
+            <span className={menuTextClassName}>模板</span>
             <span className={menuArrowClassName}>&rarr;</span>
           </button>
 
@@ -87,7 +87,7 @@ export function MenuLoadSection({
             className={menuSurfaceButtonClassName}
           >
             <ClipboardDownloadIcon className={menuIconClassName} />
-            <span className={menuTextClassName}>Paste JSON</span>
+            <span className={menuTextClassName}>粘贴 JSON</span>
             <span className={menuArrowClassName}>&rarr;</span>
           </button>
 
@@ -96,7 +96,7 @@ export function MenuLoadSection({
             className={menuSurfaceButtonClassName}
           >
             <FolderIcon className={menuIconClassName} />
-            <span className={menuTextClassName}>From Device</span>
+            <span className={menuTextClassName}>从设备</span>
           </button>
         </div>
       </CollapsibleMenuSection>

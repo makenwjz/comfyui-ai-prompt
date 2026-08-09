@@ -507,7 +507,7 @@ export const ConnectionButton = memo(function ConnectionButton({
       autoFocus
       type="text"
       defaultValue={ownNode ? getSetGetName(ownNode) ?? '' : ''}
-      placeholder="set name"
+      placeholder="设置名称"
       onClick={(event) => event.stopPropagation()}
       onBlur={(event) => {
         if (ownNode?.itemKey) renameSetGetNode(ownNode.itemKey, event.target.value);

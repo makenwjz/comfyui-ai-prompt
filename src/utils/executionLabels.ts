@@ -36,7 +36,7 @@ export function resolveExecutingNodeLabel(
     if (parts.length > 0) {
       if (parts.length === 1) {
         const rootNode = findRootWorkflowNodeById(workflow, parts[0]);
-        if (rootNode) return toDisplayName(workflow, rootNode, `Node ${parts[0]}`, nodeTypes);
+        if (rootNode) return toDisplayName(workflow, rootNode, `节点 ${parts[0]}`, nodeTypes);
       } else {
         let subgraphId: string | null = null;
         const rootPlaceholder = findRootWorkflowNodeById(workflow, parts[0]);
@@ -48,19 +48,19 @@ export function resolveExecutingNodeLabel(
           const node = findWorkflowNodeInScope(workflow, nodeId, subgraphId);
           if (!node) break;
           if (i === parts.length - 1) {
-            return toDisplayName(workflow, node, `Node ${nodeId}`, nodeTypes);
+            return toDisplayName(workflow, node, `节点 ${nodeId}`, nodeTypes);
           }
           subgraphId = node.type;
         }
       }
       const leaf = parts[parts.length - 1];
-      return Number.isFinite(leaf) ? `Node ${leaf}` : `Node ${executingNodePath}`;
+      return Number.isFinite(leaf) ? `节点 ${leaf}` : `节点 ${executingNodePath}`;
     }
-    return `Node ${executingNodePath}`;
+    return `节点 ${executingNodePath}`;
   }
 
   if (!executingNodeId) return null;
   const node = workflow.nodes.find((entry) => String(entry.id) === executingNodeId);
-  if (!node) return `Node ${executingNodeId}`;
-  return toDisplayName(workflow, node, `Node ${executingNodeId}`, nodeTypes);
+  if (!node) return `节点 ${executingNodeId}`;
+  return toDisplayName(workflow, node, `节点 ${executingNodeId}`, nodeTypes);
 }

@@ -446,7 +446,7 @@ export function FastGroupsBypasserControls({
       {showFastGroupConfig && (
         <Dialog
           onClose={() => setShowFastGroupConfig(false)}
-          title="Edit bypasser config"
+          title="编辑旁路配置"
           description={(
             <div className="mt-3 space-y-3 text-left">
               <label className="block">
@@ -482,9 +482,9 @@ export function FastGroupsBypasserControls({
                   onChange={(event) => setFastGroupDraft((current) => ({ ...current, sort: event.target.value }))}
                   className={fieldClassName}
                 >
-                  <option value="position">Position</option>
-                  <option value="alphanumeric">Alphanumeric</option>
-                  <option value="custom alphabet">Custom alphabet</option>
+                  <option value="position">位置</option>
+                  <option value="alphanumeric">字母数字</option>
+                  <option value="custom alphabet">自定义字母表</option>
                 </select>
               </label>
               <label className="block">
@@ -512,7 +512,7 @@ export function FastGroupsBypasserControls({
                 />
               </label>
               <label className={`flex items-center justify-between px-3 py-2 text-slate-100 ${controlNestedSurfaceClassName}`}>
-                <span className={`${controlLabelClassName} text-slate-100`}>Show all graphs</span>
+                <span className={`${controlLabelClassName} text-slate-100`}>显示所有图</span>
                 <input
                   type="checkbox"
                   className="h-4 w-4 accent-cyan-500"
@@ -521,7 +521,7 @@ export function FastGroupsBypasserControls({
                 />
               </label>
               <label className={`flex items-center justify-between px-3 py-2 text-slate-100 ${controlNestedSurfaceClassName}`}>
-                <span className={`${controlLabelClassName} text-slate-100`}>Show nav</span>
+                <span className={`${controlLabelClassName} text-slate-100`}>显示导航</span>
                 <input
                   type="checkbox"
                   className="h-4 w-4 accent-cyan-500"
@@ -533,12 +533,12 @@ export function FastGroupsBypasserControls({
           )}
           actions={[
             {
-              label: 'Cancel',
+              label: '取消',
               onClick: () => setShowFastGroupConfig(false),
               variant: 'secondary',
             },
             {
-              label: 'Confirm',
+              label: '确认',
               onClick: applyFastGroupConfig,
               variant: 'primary',
               className: isBypassed ? 'cursor-not-allowed opacity-60' : undefined,

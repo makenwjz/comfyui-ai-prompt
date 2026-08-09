@@ -41,7 +41,7 @@ export function WorkflowSelectionButton() {
       <button
         onClick={handleButtonClick}
         className={`${chromeBarButtonClassName} ${appChromeIconButtonClassName}`}
-        aria-label={hasSelection ? 'Selection actions' : 'Exit select mode'}
+        aria-label={hasSelection ? '选择操作' : 'Exit select mode'}
       >
         <div
           className={`flex h-6 min-w-6 items-center justify-center rounded-full border-2 px-1 shadow-sm ${

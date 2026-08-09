@@ -194,27 +194,27 @@ export function QueueTopBarMenu({
             items={[
               {
                 key: 'go-to-workflow',
-                label: 'Workflow Panel',
+                label: '工作流面板',
                 icon: <ArrowRightIcon className="w-4 h-4 rotate-180" />,
                 onClick: handleGoToWorkflowClick
               },
               {
                 key: 'cancel-pending',
-                label: 'Cancel All Pending',
+                label: '取消所有排队任务',
                 icon: <CancelCircleIcon className="w-4 h-4" />,
                 onClick: handleCancelPendingClick,
                 hidden: !hasPending
               },
               {
                 key: 'fold-all',
-                label: 'Fold All',
+                label: '全部折叠',
                 icon: <CaretRightIcon className="w-5 h-5" />,
                 onClick: handleFoldAllClick,
                 hidden: !hasUnfoldedQueueItem
               },
               {
                 key: 'unfold-all',
-                label: 'Unfold All',
+                label: '全部展开',
                 icon: <CaretDownIcon className="w-5 h-5" />,
                 onClick: handleUnfoldAllClick,
                 hidden: !hasFoldedQueueItem
@@ -264,7 +264,7 @@ export function QueueTopBarMenu({
               },
               {
                 key: 'clear-empty',
-                label: 'Clear Empty Items',
+                label: '清空空条目',
                 icon: <TrashIcon className="w-4 h-4" />,
                 onClick: handleClearEmptyClick,
                 color: 'muted',
@@ -272,7 +272,7 @@ export function QueueTopBarMenu({
               },
               {
                 key: 'clear-history',
-                label: 'Clear History',
+                label: '清空历史',
                 icon: <TrashIcon className="w-4 h-4" />,
                 onClick: handleClearHistoryClick,
                 color: 'danger',

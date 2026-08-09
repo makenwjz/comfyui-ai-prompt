@@ -15,11 +15,11 @@ export function getQueueCardHeaderLabel({
   isErrored: boolean;
   preferredOutputFilename: string | null;
 }): string | null {
-  if (isGenerating) return 'GENERATING';
-  if (isCompleting) return preferredOutputFilename ?? 'LOADING...';
-  if (isPending) return 'PENDING';
-  if (isStopped) return 'STOPPED';
-  if (isErrored) return 'ERROR';
+  if (isGenerating) return '生成中';
+  if (isCompleting) return preferredOutputFilename ?? '加载中…';
+  if (isPending) return '排队中';
+  if (isStopped) return '已停止';
+  if (isErrored) return '出错';
   return preferredOutputFilename;
 }
 

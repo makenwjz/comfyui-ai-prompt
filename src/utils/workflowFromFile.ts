@@ -50,7 +50,7 @@ export async function readWorkflowFromFile(file: File): Promise<WorkflowFileResu
     try {
       const data = JSON.parse(await file.text());
       if (!validateWorkflowShape(data)) {
-        return { kind: 'invalid', message: 'Invalid workflow: missing nodes array' };
+        return { kind: 'invalid', message: '无效工作流：缺少节点数组' };
       }
       return { kind: 'workflow', workflow: data, filename: file.name };
     } catch (err) {

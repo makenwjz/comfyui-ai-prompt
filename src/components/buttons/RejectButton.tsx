@@ -20,7 +20,7 @@ interface RejectButtonProps {
 // appears behind it.
 export function RejectButton({ onClick, isRejected, isFavorited, bare }: RejectButtonProps) {
   const ariaLabel = isFavorited
-    ? 'Remove from favorites'
+    ? '从收藏中移除'
     : isRejected
       ? 'Clear rejected mark'
       : 'Reject';

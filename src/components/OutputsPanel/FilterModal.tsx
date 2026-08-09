@@ -66,9 +66,9 @@ export function FilterModal({
               idPrefix="filter-type-group"
               title="File Type"
               items={[
-                { value: 'all', label: 'All' },
-                { value: 'image', label: 'Image' },
-                { value: 'video', label: 'Video' }
+                { value: 'all', label: '全部' },
+                { value: 'image', label: '图像' },
+                { value: 'video', label: '视频' }
               ]}
               selectedValue={filter.type}
               onSelect={(type) => onChangeFilter({ type })}
@@ -86,17 +86,17 @@ export function FilterModal({
             items={[
               {
                 value: 'name',
-                label: 'Name',
+                label: '名称',
                 suffix: currentField === 'name' ? (currentOrder === 'asc' ? ' ↓' : ' ↑') : undefined
               },
               {
                 value: 'date',
-                label: 'Date',
+                label: '日期',
                 suffix: currentField === 'date' ? (currentOrder === 'desc' ? ' ↓' : ' ↑') : undefined
               },
               {
                 value: 'size',
-                label: 'Size',
+                label: '大小',
                 suffix: currentField === 'size' ? (currentOrder === 'desc' ? ' ↓' : ' ↑') : undefined
               }
             ]}

@@ -7,11 +7,11 @@ import {
 import { menuMutedTextClassName, menuSurfaceClassName, menuTextClassName } from './menuStyles';
 
 const ROWS: { key: keyof PushPreferences; label: string; hint?: string }[] = [
-  { key: 'notifyOnComplete', label: 'Notify when a generation finishes' },
-  { key: 'notifyOnError', label: 'Notify when a generation errors' },
+  { key: 'notifyOnComplete', label: '生成完成时通知' },
+  { key: 'notifyOnError', label: '生成出错时通知' },
   {
     key: 'includeThumbnail',
-    label: 'Include a preview image',
+    label: '包含预览图',
     hint: 'Shows the output thumbnail in the notification.',
   },
 ];

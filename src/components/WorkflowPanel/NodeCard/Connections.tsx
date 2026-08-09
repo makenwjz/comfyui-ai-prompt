@@ -57,7 +57,7 @@ export function NodeCardConnections({
     <div className="node-connections mb-3 px-1">
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-xs uppercase tracking-wide text-slate-500">
         <div className="flex min-w-0 items-center gap-2">
-          {inputs.length > 0 && <span className="shrink-0">Inputs</span>}
+          {inputs.length > 0 && <span className="shrink-0">输入</span>}
           <span className="connection-section-divider h-px min-w-0 flex-1 bg-slate-700" aria-hidden="true" />
         </div>
         <button
@@ -87,7 +87,7 @@ export function NodeCardConnections({
         </button>
         <div className="flex min-w-0 items-center gap-2">
           <span className="connection-section-divider h-px min-w-0 flex-1 bg-slate-700" aria-hidden="true" />
-          {outputs.length > 0 && <span className="shrink-0 text-right">Outputs</span>}
+          {outputs.length > 0 && <span className="shrink-0 text-right">输出</span>}
         </div>
       </div>
 

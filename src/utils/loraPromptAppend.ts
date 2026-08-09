@@ -22,7 +22,7 @@ function widgetIndexForPromptText(node: WorkflowNode): number | null {
   const values = node.widgets_values;
   if (Array.isArray(values)) {
     for (let i = 0; i < values.length; i++) {
-      if (typeof values[i] === 'string' && (values[i] as string).trim() !== '') {
+      if (typeof values[i] === 'string') {
         return i;
       }
     }
@@ -31,20 +31,47 @@ function widgetIndexForPromptText(node: WorkflowNode): number | null {
 }
 
 /**
- * Find the "positive prompt" node in a workflow: the first (by graph order)
- * prompt-text-bearing node that isn't a negative-prompt node. Falls back to the
- * first prompt node overall when no positive marker is found.
+ * Classify a prompt node by what it feeds: if its output connects to a
+ * KSampler "negative" input it is the negative prompt; "positive" otherwise.
+ */
+function classifyPromptNode(workflow: Workflow, node: WorkflowNode): 'positive' | 'negative' | 'unknown' {
+  const links = workflow.links ?? [];
+  const nodesById = new Map((workflow.nodes ?? []).map((n) => [n.id, n]));
+  for (const out of node.outputs ?? []) {
+    for (const linkId of out.links ?? []) {
+      const link = links.find((l) => l[0] === linkId);
+      if (!link) continue;
+      const [, , , targetId, targetSlot] = link;
+      const target = nodesById.get(targetId);
+      if (!target) continue;
+      const input = (target.inputs ?? [])[targetSlot];
+      const inName = String(input?.name ?? '').toLowerCase();
+      if (inName.includes('negative')) return 'negative';
+      if (inName.includes('positive')) return 'positive';
+    }
+  }
+  return 'unknown';
+}
+
+/**
+ * Find the "positive prompt" node in a workflow: the prompt-text-bearing node
+ * that feeds a sampler's positive input, falling back to the first non-negative
+ * prompt node (by graph order) when no explicit positive connection exists.
  */
 function findPositivePromptNode(workflow: Workflow): WorkflowNode | null {
   const ordered = [...(workflow.nodes ?? [])].sort((a, b) => a.order - b.order);
   const promptNodes = ordered.filter(
     (node) => PROMPT_NODE_RE.test(node.type) && widgetIndexForPromptText(node) !== null,
   );
-  const positive = promptNodes.find(
+  const positive = promptNodes.find((node) => classifyPromptNode(workflow, node) === 'positive');
+  if (positive) return positive;
+  const fallback = promptNodes.find(
     (node) =>
-      !NEGATIVE_RE.test(String(node.title ?? '')) && !NEGATIVE_RE.test(node.type),
+      classifyPromptNode(workflow, node) !== 'negative' &&
+      !NEGATIVE_RE.test(String(node.title ?? '')) &&
+      !NEGATIVE_RE.test(node.type),
   );
-  return positive ?? promptNodes[0] ?? null;
+  return fallback ?? promptNodes[0] ?? null;
 }
 
 /**
@@ -70,6 +97,7 @@ export async function appendLoraDescriptionToPositivePrompt({
   if (!text) return false;
 
   const node = findPositivePromptNode(workflow);
+  console.debug('[loraAppend] lora=', loraName, 'descLen=', text.length, 'targetNode=', node?.type, node?.title);
   if (!node?.itemKey) return false;
   const values = node.widgets_values;
   if (!Array.isArray(values)) return false;

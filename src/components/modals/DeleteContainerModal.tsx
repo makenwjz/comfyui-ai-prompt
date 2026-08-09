@@ -45,7 +45,7 @@ export function DeleteContainerModal({
           className: 'w-full'
         },
         {
-          label: 'Cancel',
+          label: '取消',
           onClick: onCancel,
           variant: 'secondary',
           className: 'w-full'

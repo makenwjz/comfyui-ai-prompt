@@ -92,7 +92,7 @@ export function ComboControl({
   const uploadInputRef = useRef<HTMLInputElement>(null);
   const [uploadedChoices, setUploadedChoices] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
-  // Model-picker base-model filter. null = "All" (default). Otherwise a base_model
+  // Model-picker base-model filter. null = '全部' (default). Otherwise a base_model
   // display string, or BASE_MODEL_FILTER_UNKNOWN for models without metadata.
   const [baseModelFilter, setBaseModelFilter] = useState<string | null>(null);
   const [filterMenuOpen, setFilterMenuOpen] = useState(false);
@@ -220,7 +220,7 @@ export function ComboControl({
           return baseModelFilter === BASE_MODEL_FILTER_UNKNOWN ? !bm : bm === baseModelFilter;
         });
   const baseModelFilterOptions: Array<{ key: string; value: string | null; label: string }> = [
-    { key: "all", value: null, label: "All" },
+    { key: "all", value: null, label: '全部' },
     ...baseModelChoices.map((bm) => ({ key: bm, value: bm, label: bm })),
     ...(hasUnknownBaseModel
       ? [{ key: "unknown", value: BASE_MODEL_FILTER_UNKNOWN, label: "Unknown" }]
@@ -489,7 +489,7 @@ export function ComboControl({
             )}
           </span>
         </div>
-        {isMissingValue && <div className="mt-1 pl-1 text-xs text-red-400">Missing on ComfyUI server</div>}
+        {isMissingValue && <div className="mt-1 pl-1 text-xs text-red-400">ComfyUI 服务器上缺失</div>}
         <div className="combo-control-upload mt-2">
           <div className="flex flex-col gap-2">{deviceUploadButton}</div>
           <input
@@ -610,7 +610,7 @@ export function ComboControl({
               autoFocus={!forceModalOpen}
               menuIsOpen={forceModalOpen ? undefined : true}
               controlShouldRenderValue={true}
-              placeholder="Search..."
+              placeholder="搜索…"
               filterOption={createFilter({
                 ignoreAccents: true,
                 ignoreCase: true,
@@ -686,7 +686,7 @@ export function ComboControl({
                 <div className="combo-control-filter absolute right-1.5 top-[5px]">
                   <button
                     type="button"
-                    aria-label="Filter by base model"
+                    aria-label="按基础模型筛选"
                     aria-expanded={filterMenuOpen}
                     onClick={() => setFilterMenuOpen((open) => !open)}
                     className={`flex h-9 w-9 items-center justify-center rounded-md transition-colors ${

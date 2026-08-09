@@ -120,7 +120,7 @@ function nodeLabel(node: WorkflowNode): string {
   const title = typeof node.title === 'string' ? node.title.trim() : '';
   if (title) return title;
   if (node.type) return node.type;
-  return `Node ${node.id}`;
+  return `节点 ${node.id}`;
 }
 
 interface NamedWidget {

@@ -351,40 +351,40 @@ export function WorkflowTopBarMenu({
             items={[
               {
                 key: 'go-to-queue',
-                label: 'Go to queue',
+                label: '前往队列',
                 icon: <ArrowRightIcon className="w-3 h-3" />,
                 onClick: handleGoToQueueClick
               },
               {
                 key: 'go-to-outputs',
-                label: 'Go to outputs',
+                label: '前往输出',
                 icon: <ArrowRightIcon className="w-3 h-3 rotate-180" />,
                 onClick: handleGoToOutputsClick
               },
               {
                 key: 'search',
-                label: 'Search',
+                label: '搜索',
                 icon: <SearchIcon className="w-4 h-4" />,
                 onClick: handleSearchClick,
                 hidden: searchOpen
               },
               {
                 key: 'add-node',
-                label: 'Add node',
+                label: '添加节点',
                 icon: <PlusIcon className="w-4 h-4" />,
                 onClick: handleAddNodeClick,
                 hidden: !hasWorkflow
               },
               {
                 key: 'add-group',
-                label: 'Add group',
+                label: '添加分组',
                 icon: <PlusIcon className="w-4 h-4" />,
                 onClick: handleAddGroupClick,
                 hidden: !hasWorkflow
               },
               {
                 key: 'select',
-                label: 'Select',
+                label: '选择',
                 icon: <CheckIcon className="w-4 h-4" />,
                 onClick: () => { enterSelectionMode(); closeMenu(); },
                 hidden: !hasWorkflow
@@ -398,41 +398,41 @@ export function WorkflowTopBarMenu({
               },
               {
                 key: 'hide-show',
-                label: 'Hide / Show',
+                label: '隐藏 / 显示',
                 icon: <EyeIcon className="w-4 h-4" />,
                 onClick: () => { setVisibilityModalOpen(true); closeMenu(); }
               },
               {
                 key: 'fold-all',
-                label: 'Fold all',
+                label: '全部折叠',
                 icon: <CaretRightIcon className="w-6 h-6 -ml-1" />,
                 onClick: handleFoldAllClick,
                 hidden: !hasUnfoldedVisibleItem
               },
               {
                 key: 'unfold-all',
-                label: 'Unfold all',
+                label: '全部展开',
                 icon: <CaretDownIcon className="w-6 h-6 -ml-1" />,
                 onClick: handleUnfoldAllClick,
                 hidden: !hasFoldedVisibleItem
               },
               {
                 key: 'clear-bookmarks',
-                label: 'Clear bookmarks',
+                label: '清除书签',
                 icon: <TrashIcon className="w-4 h-4" />,
                 onClick: handleClearBookmarksClick,
                 hidden: bookmarkedItems.length === 0
               },
               {
                 key: 'reload-workflow',
-                label: 'Reload workflow',
+                label: '重新加载工作流',
                 icon: <ReloadIcon className="w-4 h-4" />,
                 onClick: handleReloadWorkflowClick,
                 hidden: !canReload
               },
               {
                 key: 'workflow-actions',
-                label: 'Workflow actions',
+                label: '工作流操作',
                 icon: <WorkflowIcon className="w-4 h-4" />,
                 onClick: () => {
                   onOpenWorkflowActions();
@@ -441,21 +441,21 @@ export function WorkflowTopBarMenu({
               },
               {
                 key: 'collapse-set-get',
-                label: 'Collapse Set/Get nodes',
+                label: '折叠 Set/Get 节点',
                 icon: <FunnelArrowsIcon className="w-4 h-4" />,
                 onClick: handleCollapseSetGetClick,
                 hidden: !hasSetGetNodes
               },
               {
                 key: 'undo',
-                label: 'Undo',
+                label: '撤销',
                 icon: <UndoIcon className="w-4 h-4" />,
                 onClick: handleUndoClick,
                 hidden: !canUndo
               },
               {
                 key: 'redo',
-                label: 'Redo',
+                label: '重做',
                 icon: <RedoIcon className="w-4 h-4" />,
                 onClick: handleRedoClick,
                 hidden: !canRedo
@@ -538,14 +538,14 @@ export function WorkflowTopBarMenu({
                   },
                   {
                     key: 'show-all-hidden',
-                    label: 'Show all hidden nodes',
+                    label: '显示所有隐藏节点',
                     icon: <EyeIcon className="w-4 h-4" />,
                     onClick: handleShowAllHiddenClick,
                     hidden: !showAllHiddenNodesButton
                   },
                   {
                     key: 'toggle-workflow-hidden',
-                    label: workflowIsHidden ? 'Unhide this workflow' : 'Hide this workflow',
+                    label: workflowIsHidden ? '取消隐藏工作流' : 'Hide this workflow',
                     icon: workflowIsHidden
                       ? <EyeIcon className="w-4 h-4" />
                       : <EyeOffIcon className="w-4 h-4" />,

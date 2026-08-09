@@ -9,14 +9,14 @@ export function InfiniteLoopToggle() {
   return (
     <button
       onClick={() => setInfiniteLoop(!infiniteLoop)}
-      title={infiniteLoop ? 'Disable infinite loop' : 'Enable infinite loop'}
+      title={infiniteLoop ? '关闭无限循环' : '开启无限循环'}
       className={
         `${chromeBarButtonClassName} `
         + (infiniteLoop
           ? appChromeIconButtonActiveClassName
           : appChromeIconButtonClassName)
       }
-      aria-label={infiniteLoop ? 'Disable infinite loop' : 'Enable infinite loop'}
+      aria-label={infiniteLoop ? '关闭无限循环' : '开启无限循环'}
     >
       <InfiniteLoopIcon className="w-7 h-7" />
     </button>

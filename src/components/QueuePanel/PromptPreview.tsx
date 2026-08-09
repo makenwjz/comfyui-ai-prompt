@@ -207,7 +207,7 @@ export function PromptPreview({
 
           {hasInputs && (
             <FoldChunk
-              label="Inputs"
+              label='输入'
               anchorId={`${anchorBaseId}::inputs`}
               labelClassName="text-[11px] font-semibold text-amber-300"
               iconClassName="text-amber-300/70"

@@ -73,7 +73,7 @@ export function NodeCardOutputPreview({
             <div className="absolute inset-0 bg-black/40 rounded-lg flex items-end p-3">
               <div className="w-full">
                 <div className="flex items-center justify-between text-xs text-white/90 mb-1">
-                  <span>Progress</span>
+                  <span>进度</span>
                   <span>{displayNodeProgress}%</span>
                 </div>
                 <div className="h-2 rounded-full bg-white/30 overflow-hidden">
@@ -83,7 +83,7 @@ export function NodeCardOutputPreview({
                   />
                 </div>
                 <div className="flex items-center justify-between text-xs text-white/90 mt-2 mb-1">
-                  <span>Overall</span>
+                  <span>总进度</span>
                   <span>{overallProgress}%</span>
                 </div>
                 <div className="h-2 rounded-full bg-white/30 overflow-hidden">

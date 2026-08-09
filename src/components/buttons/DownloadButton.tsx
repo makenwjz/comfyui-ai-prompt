@@ -60,7 +60,7 @@ export function DownloadButton({
     try {
       result = onClick();
     } catch (err) {
-      console.error('DownloadButton onClick threw', err);
+      console.error('下载按钮点击出错', err);
       finishLoading();
       return;
     }
@@ -78,7 +78,7 @@ export function DownloadButton({
     }, SYNC_SPINNER_MS);
   };
 
-  const ariaLabel = loading ? 'Downloading…' : 'Download';
+  const ariaLabel = loading ? 'Downloading…' : '下载';
 
   return (
     <OverlayCircleButton

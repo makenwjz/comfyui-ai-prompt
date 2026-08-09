@@ -13,7 +13,7 @@ interface CloseButtonProps {
 
 export function CloseButton({
   onClick,
-  ariaLabel = "Close",
+  ariaLabel = '关闭',
   variant = "default",
   buttonSize = 10,
   iconSize = 6,

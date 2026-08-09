@@ -382,7 +382,7 @@ function QueueMediaEntry({
           style={mediaElementStyle}
           onClick={isVideo ? onMediaClick(src, index, isTopDoneItem) : undefined}
         >
-          {isVideo ? 'Video preview unavailable' : 'Image unavailable'}
+          {isVideo ? '视频预览不可用' : '图像不可用'}
         </div>
       ) : isVideo && !videoActive ? (
         <>
@@ -457,7 +457,7 @@ function QueueMediaEntry({
               type="button"
               className="absolute inset-0 flex items-center justify-center bg-black/35 text-white"
               onClick={onReplay(src)}
-              aria-label="Replay video"
+              aria-label="重播视频"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black/60 text-2xl">
                 ↻
@@ -596,7 +596,7 @@ function sessionDisplayLabel(
 ): string {
   if (filename) return getDisplayName(filename);
   if (source && source.type === 'template') return source.templateName;
-  return 'Untitled';
+  return '未命名';
 }
 
 function getPreferredOutputFilename(images: HistoryOutputImage[]): string | null {
@@ -1166,7 +1166,7 @@ function QueueCardComponent({
       isPreview: true,
       isLatent: true,
       rawSrc: latentUrl,
-      label: 'Latent',
+      label: '潜空间',
     };
   }, [latentUrl]);
 
@@ -1567,7 +1567,7 @@ function QueueCardComponent({
       ) : (
         <div className="mx-auto flex w-full items-center gap-2 rounded-lg bg-slate-950/45 px-2.5 py-1.5 text-[10px] font-semibold text-cyan-200 shadow-sm backdrop-blur-[2px]">
           <div className="h-3 w-3 shrink-0 animate-spin rounded-full border-2 border-cyan-500/25 border-t-cyan-300" />
-          <span>Generating...</span>
+          <span>生成中…</span>
         </div>
       )}
     </div>
@@ -1850,7 +1850,7 @@ function QueueCardComponent({
             ) : isRunning ? null : (
               <div className={placeholderClass} style={{ minHeight: '100px' }}>
                 <LoadingSpinner size="lg" color="gray" />
-                <span className="text-xs mt-2 opacity-40">Waiting to start...</span>
+                <span className="text-xs mt-2 opacity-40">等待开始…</span>
               </div>
             )}
           </div>

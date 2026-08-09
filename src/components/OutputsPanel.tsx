@@ -635,7 +635,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
       });
     } catch (err) {
       console.error('Failed to load workflow from file:', err);
-      window.alert('Failed to load workflow from file.');
+      window.alert('从文件加载工作流失败。');
     }
   };
 
@@ -687,7 +687,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
       deleteOnCompleteRef.current = null;
     } catch (err) {
       console.error('Failed to delete file:', err);
-      window.alert('Failed to delete file.');
+      window.alert('删除文件失败。');
     } finally {
       setDeleteTarget(null);
     }
@@ -708,7 +708,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
       clearSelection();
     } catch (err) {
       console.error('Failed to delete selected files:', err);
-      window.alert('Failed to delete selected files.');
+      window.alert('删除所选文件失败。');
     } finally {
       setDeleteSelectionOpen(false);
     }
@@ -862,7 +862,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
       closeRenameModal();
     } catch (err) {
       console.error('Failed to rename item:', err);
-      window.alert('Failed to rename item.');
+      window.alert('重命名项目失败。');
     }
   };
 
@@ -895,7 +895,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
       }
     } catch (err) {
       console.error('Failed to move selected files:', err);
-      window.alert('Failed to move selected files.');
+      window.alert('移动所选文件失败。');
     } finally {
       closeMoveModal();
     }
@@ -920,7 +920,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
       setMoveFolders(result.filter((item) => item.type === 'folder'));
     } catch (err) {
       console.error('Failed to create folder:', err);
-      window.alert('Failed to create folder.');
+      window.alert('创建文件夹失败。');
     } finally {
       setMoveLoading(false);
     }
@@ -937,7 +937,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
       refresh();
     } catch (err) {
       console.error('Failed to create folder:', err);
-      window.alert('Failed to create folder.');
+      window.alert('创建文件夹失败。');
     }
   };
 
@@ -1027,7 +1027,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
                 tabs.length < MAX_OUTPUTS_TABS && (
                   <button
                     onClick={addTab}
-                    aria-label="Open a new tab"
+                    aria-label="打开新标签页"
                     className="shrink-0 w-6 h-6 flex items-center justify-center rounded-md text-slate-300 hover:text-slate-100 hover:bg-white/10"
                   >
                     <PlusIcon className="w-4 h-4" />
@@ -1036,7 +1036,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
               ) : (
                 <button
                   onClick={() => closeTab(tab.id)}
-                  aria-label="Close tab"
+                  aria-label="关闭标签页"
                   className="shrink-0 w-6 h-6 flex items-center justify-center rounded-md text-slate-400 hover:text-slate-100 hover:bg-white/10"
                 >
                   <MinusIcon className="w-4 h-4" />
@@ -1236,7 +1236,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
                inputRef={searchInputRef}
                value={searchDraft}
                onChange={setSearchDraft}
-               placeholder="Search outputs..."
+               placeholder="搜索输出…"
                inputClassName="border-white/10 bg-slate-950/80 text-slate-100 placeholder:text-slate-500 focus:ring-cyan-400"
                showClearButton={false}
                className="flex-1 min-w-0"
@@ -1314,7 +1314,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
 
           {isLoading && (
             <div id="outputs-loading-indicator" className="py-4 flex justify-center">
-              <span className="text-slate-400 text-sm">Loading...</span>
+              <span className="text-slate-400 text-sm">加载中…</span>
             </div>
           )}
 
@@ -1408,7 +1408,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
                  {selectionAllHidden
                    ? <EyeIcon className="w-4 h-4 text-slate-400" />
                    : <EyeOffIcon className="w-4 h-4 text-slate-400" />}
-                 {selectionAllHidden ? 'Unhide' : 'Hide'}
+                 {selectionAllHidden ? '取消隐藏' : '隐藏'}
                </button>
              )}
              <button
@@ -1449,7 +1449,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
                  <SearchBar
                    value={moveSearchQuery}
                    onChange={setMoveSearchQuery}
-                   placeholder="Search folders..."
+                   placeholder="搜索文件夹…"
                    inputClassName="border-white/10 bg-slate-950/80 text-slate-100 placeholder:text-slate-500 focus:ring-cyan-400"
                    className="flex-1 min-w-0"
                  />
@@ -1483,7 +1483,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
                          </span>
                          <FolderIcon className="w-4 h-4 shrink-0 text-cyan-300" />
                          <span className="truncate text-slate-200">
-                           {folder || (source === 'output' ? 'Outputs' : source === 'input' ? 'Inputs' : 'Temp')}
+                           {folder || (source === 'output' ? '输出' : source === 'input' ? '输入' : 'Temp')}
                          </span>
                        </button>
                      );
@@ -1502,7 +1502,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
                        <div className="px-4 py-3 text-sm text-slate-400">Searching…</div>
                      )}
                      {!moveSearchLoading && moveSearchResults.length === 0 && (
-                       <div className="px-4 py-3 text-sm text-slate-400">No matching folders</div>
+                       <div className="px-4 py-3 text-sm text-slate-400">没有匹配的文件夹</div>
                      )}
                      {moveSearchResults.map((folder) => {
                        const relPath = folder.id.startsWith(`${source}/`) ? folder.id.slice(source.length + 1) : folder.id;
@@ -1532,10 +1532,10 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
                  ) : (
                    <>
                      {moveLoading && (
-                       <div className="px-4 py-3 text-sm text-slate-400">Loading folders...</div>
+                       <div className="px-4 py-3 text-sm text-slate-400">加载文件夹中…</div>
                      )}
                      {!moveLoading && moveFoldersSorted.length === 0 && (
-                       <div className="px-4 py-3 text-sm text-slate-400">No folders</div>
+                       <div className="px-4 py-3 text-sm text-slate-400">没有文件夹</div>
                      )}
                      {!moveLoading && moveFoldersSorted.map((folder) => {
                        const folderHidden = Boolean(folder.hidden);
@@ -1564,7 +1564,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
                    <input
                      value={newFolderName}
                      onChange={(event) => setNewFolderName(event.target.value)}
-                     placeholder="New folder"
+                     placeholder="新建文件夹"
                      data-swipe-nav-ignore="true"
                      className="flex-1 min-w-0 border border-white/10 bg-slate-950/80 text-slate-100 placeholder:text-slate-500 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400"
                    />
@@ -1600,7 +1600,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
          <Dialog
            fullscreen={viewerOpen}
            onClose={closeDeleteModal}
-           title="Delete file?"
+           title="删除文件？"
            description={
              deleteTarget.type === 'folder'
                ? `This will permanently delete the folder "${deleteTarget.name}" and all of its contents from the server. This cannot be undone.`
@@ -1608,12 +1608,12 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
            }
            actions={[
              {
-               label: 'Cancel',
+               label: '取消',
                onClick: closeDeleteModal,
                variant: 'secondary'
              },
              {
-               label: 'Delete',
+               label: '删除',
                autoFocus: true,
                onClick: confirmDelete,
                variant: 'danger'
@@ -1624,7 +1624,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
        {deleteSelectionOpen && (
          <Dialog
            onClose={() => setDeleteSelectionOpen(false)}
-           title="Delete selection?"
+           title="删除选中项？"
            description={(() => {
              const { files, folders } = selectionDeleteCounts;
              const fileLabel = `${files} file${files === 1 ? '' : 's'}`;
@@ -1636,12 +1636,12 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
            zIndex={1800}
            actions={[
              {
-               label: 'Cancel',
+               label: '取消',
                onClick: () => setDeleteSelectionOpen(false),
                variant: 'secondary'
              },
              {
-               label: 'Delete',
+               label: '删除',
                autoFocus: true,
                onClick: confirmDeleteSelection,
                variant: 'danger'
@@ -1665,7 +1665,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
               value={renameValue}
               onChange={(event) => setRenameValue(event.target.value)}
               onKeyDown={(event) => { if (event.key === 'Enter') void confirmRename(); }}
-              placeholder={renameTarget.type === 'folder' ? 'Folder name' : 'File name'}
+              placeholder={renameTarget.type === 'folder' ? '文件夹名称' : '文件名'}
               data-swipe-nav-ignore="true"
               className="mt-3 w-full border border-white/10 bg-slate-950/80 text-slate-100 placeholder:text-slate-500 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400"
               autoFocus
@@ -1698,7 +1698,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
            zIndex={1850}
          >
            <div className="p-4">
-            <div className="text-slate-100 text-base font-semibold">New folder</div>
+            <div className="text-slate-100 text-base font-semibold">新建文件夹</div>
             <div className="text-slate-400 text-sm mt-1">
               Create a new folder in {currentFolder ? <><FolderIcon className="w-3.5 h-3.5 text-cyan-300 inline" /> {currentFolder}</> : 'root'}
             </div>
@@ -1706,7 +1706,7 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
               value={createFolderName}
               onChange={(event) => setCreateFolderName(event.target.value)}
               onKeyDown={(event) => { if (event.key === 'Enter') handleCreateNewFolder(); }}
-              placeholder="Folder name"
+              placeholder="文件夹名称"
               data-swipe-nav-ignore="true"
               className="mt-3 w-full border border-white/10 bg-slate-950/80 text-slate-100 placeholder:text-slate-500 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400"
               autoFocus
@@ -1760,16 +1760,16 @@ export const OutputsPanel = memo(function OutputsPanel({ visible }: { visible: b
          <Dialog
            fullscreen={viewerOpen}
            onClose={handleOutputsWorkflowCancel}
-           title="Unsaved changes"
+           title="未保存的更改"
            description="Are you sure you want to load this workflow? You have unsaved changes."
            actions={[
              {
-               label: 'Cancel',
+               label: '取消',
                onClick: handleOutputsWorkflowCancel,
                variant: 'secondary'
              },
              {
-               label: 'Continue',
+               label: '继续',
                onClick: () => { void handleOutputsWorkflowConfirm(); },
                variant: 'danger'
              }

@@ -20,7 +20,7 @@ export function SelectionActionButton() {
     <button
       onClick={handleClick}
       className={`${chromeBarButtonClassName} ${appChromeIconButtonClassName}`}
-      aria-label={hasSelection ? 'Selection actions' : 'Cancel selection mode'}
+      aria-label={hasSelection ? '选择操作' : 'Cancel selection mode'}
     >
       <div
         className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shadow-sm ${

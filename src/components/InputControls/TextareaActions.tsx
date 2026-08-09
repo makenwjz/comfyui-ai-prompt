@@ -106,14 +106,14 @@ export function TextareaActions({
         className="inline-flex items-center gap-1 px-1 py-0.5 text-slate-400 hover:text-slate-100"
         onMouseDown={keepFocus}
         onClick={handleCopyClick}
-        aria-label="Copy to clipboard"
+        aria-label="复制到剪贴板"
       >
         {copyDone ? (
           <CheckIcon className="w-3.5 h-3.5 text-emerald-500" />
         ) : (
           <ClipboardIcon className="w-3.5 h-3.5" />
         )}
-        <span>Copy</span>
+        <span>复制</span>
       </button>
       <span className="text-slate-500/60">|</span>
       <button
@@ -121,10 +121,10 @@ export function TextareaActions({
         className="inline-flex items-center gap-1 px-1 py-0.5 text-red-600"
         onMouseDown={keepFocus}
         onClick={handleClearClick}
-        aria-label="Clear text"
+        aria-label="清除文本"
       >
         <MinusCircleIcon className="w-3.5 h-3.5" />
-        <span>Clear</span>
+        <span>清除</span>
       </button>
     </div>
   );

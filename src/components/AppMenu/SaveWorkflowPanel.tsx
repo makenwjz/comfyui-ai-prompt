@@ -37,7 +37,7 @@ export function SaveWorkflowPanel({
 }: SaveWorkflowPanelProps) {
   return (
     <div className="flex flex-col h-full">
-      <MenuSubPageHeader title="Save Workflow" onBack={onBack} />
+      <MenuSubPageHeader title="保存工作流" onBack={onBack} />
       <MenuErrorNotice error={error} onDismiss={onDismissError} />
 
       <div className="space-y-4">
@@ -47,7 +47,7 @@ export function SaveWorkflowPanel({
             type="text"
             value={saveFilenameInput}
             onChange={(e) => onSaveFilenameChange(e.target.value)}
-            placeholder="Enter filename (e.g., my_workflow.json)"
+            placeholder="输入文件名（例如 my_workflow.json）"
             data-swipe-nav-ignore="true"
             className={`w-full p-3 rounded-lg mb-3 ${menuInputClassName}`}
           />
@@ -56,7 +56,7 @@ export function SaveWorkflowPanel({
             disabled={!workflow || !saveFilenameInput.trim() || loading}
             className={`w-full ${menuPrimaryButtonClassName}`}
           >
-            {loading ? 'Saving...' : 'Save As'}
+            {loading ? 'Saving...' : '另存为'}
           </button>
         </div>
 
@@ -66,7 +66,7 @@ export function SaveWorkflowPanel({
           className={menuSurfaceButtonDisabledClassName}
         >
           <DownloadDeviceIcon className={menuIconClassName} />
-          <span className={menuTextClassName}>Download to Device</span>
+          <span className={menuTextClassName}>下载到设备</span>
         </button>
 
       </div>

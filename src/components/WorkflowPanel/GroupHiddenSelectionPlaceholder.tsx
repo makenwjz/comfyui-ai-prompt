@@ -40,7 +40,7 @@ export function GroupHiddenSelectionPlaceholder({
     >
       <SelectionCheckbox
         selected={allSelected}
-        ariaLabel={allSelected ? 'Deselect hidden nodes' : 'Select hidden nodes'}
+        ariaLabel={allSelected ? 'Deselect hidden nodes' : '选择隐藏节点'}
         onClick={(event) => {
           event.stopPropagation();
           toggle();

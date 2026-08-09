@@ -636,13 +636,13 @@ export function ConnectionModal(props: ConnectionModalProps) {
   const modalTitle = isGetInput
     ? 'Read from Set'
     : mode === 'input'
-    ? (currentAction === 'pick' ? `Connect ${props.inputName}` : 'Add new node')
-    : (currentAction === 'pick' ? `Connect ${props.outputName}` : 'Add new node');
+    ? (currentAction === 'pick' ? `Connect ${props.inputName}` : '添加新节点')
+    : (currentAction === 'pick' ? `Connect ${props.outputName}` : '添加新节点');
   const searchPlaceholder = isGetInput
-    ? 'Search set nodes...'
+    ? '搜索 Set 节点…'
     : mode === 'input'
-    ? (currentAction === 'pick' ? 'Search existing nodes...' : 'Search node types...')
-    : (currentAction === 'pick' ? 'Search target nodes...' : 'Search node types...');
+    ? (currentAction === 'pick' ? '搜索现有节点…' : '搜索节点类型…')
+    : (currentAction === 'pick' ? '搜索目标节点…' : '搜索节点类型…');
 
   // GetNode source picker: list the SetNode relay names; selecting one sets the
   // Get's name widget (index 0). Lives in the standard connection modal shell.
@@ -770,7 +770,7 @@ export function ConnectionModal(props: ConnectionModalProps) {
           <div className="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">
             <PlusIcon className="w-4 h-4 text-slate-950" />
           </div>
-          <span className="text-sm font-semibold text-slate-100">Add new node...</span>
+          <span className="text-sm font-semibold text-slate-100">添加新节点…</span>
         </button>
 
         {inputProps.currentlyConnectedNodeId !== null && (
@@ -939,7 +939,7 @@ export function ConnectionModal(props: ConnectionModalProps) {
           <div className="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">
             <PlusIcon className="w-4 h-4 text-slate-950" />
           </div>
-          <span className="text-sm font-semibold text-slate-100">Add new node...</span>
+          <span className="text-sm font-semibold text-slate-100">添加新节点…</span>
         </button>
       </div>
     );
@@ -1011,7 +1011,7 @@ export function ConnectionModal(props: ConnectionModalProps) {
           actions={[
             {
               key: 'cancel',
-              label: 'Cancel',
+              label: '取消',
               onClick: onClose,
               variant: 'secondary'
             },
@@ -1019,7 +1019,7 @@ export function ConnectionModal(props: ConnectionModalProps) {
               && currentAction === 'pick'
               ? [{
                   key: 'apply',
-                  label: 'Apply',
+                  label: '应用',
                   onClick: handleSubmitOutput,
                   variant: 'primary' as const,
                   disabled: !outputSelectionHasChanges
@@ -1030,7 +1030,7 @@ export function ConnectionModal(props: ConnectionModalProps) {
               && !isGetInput
               ? [{
                   key: 'apply',
-                  label: 'Apply',
+                  label: '应用',
                   onClick: applyInputSelection,
                   variant: 'primary' as const,
                   disabled: !inputSelectionHasChanges
@@ -1128,16 +1128,16 @@ export function ConnectionModal(props: ConnectionModalProps) {
       {mode === 'output' && showOverwriteConfirm && (
         <Dialog
           onClose={() => setShowOverwriteConfirm(false)}
-          title="Overwrite existing connections?"
+          title="覆盖现有连接？"
           description="Some selected inputs are already connected. Continuing will disconnect their current source and reconnect to this output."
           actions={[
             {
-              label: 'Cancel',
+              label: '取消',
               onClick: () => setShowOverwriteConfirm(false),
               variant: 'secondary'
             },
             {
-              label: 'Overwrite',
+              label: '覆盖',
               onClick: () => {
                 setShowOverwriteConfirm(false);
                 applyOutputSelection();

@@ -75,10 +75,10 @@ export function QueueImageMenu({
       : [];
   const canDownload = batchSources.length > 0 || Boolean(menuState?.imageSrc);
   const removeLabel = status === 'running'
-    ? 'Stop'
+    ? '停止'
     : status === 'pending'
-      ? 'Cancel'
-      : 'Delete';
+      ? '取消'
+      : '删除';
 
   const handleLoadWorkflowClick = async () => {
     if (!menuState?.workflow || !menuState.promptId || loadingWorkflow) return;
@@ -155,7 +155,7 @@ export function QueueImageMenu({
         items={[
           {
             key: 'go-to-open-workflow',
-            label: 'Go to open workflow',
+            label: '前往打开的工作流',
             icon: <ArrowRightIcon className="w-4 h-4 rotate-180" />,
             onClick: handleGoToOpenWorkflowClick,
             disabled: loadingWorkflow,
@@ -163,7 +163,7 @@ export function QueueImageMenu({
           },
           {
             key: 'load-workflow',
-            label: 'Load workflow',
+            label: '加载工作流',
             icon: <WorkflowIcon className="w-4 h-4" />,
             onClick: handleLoadWorkflowClick,
             disabled: !menuState.workflow,
@@ -176,7 +176,7 @@ export function QueueImageMenu({
           },
           {
             key: 'copy-workflow',
-            label: 'Copy workflow',
+            label: '复制工作流',
             icon: <CopyIcon className="w-4 h-4" />,
             onClick: handleCopyWorkflowClick,
             disabled: !menuState.workflow || loadingWorkflow
@@ -184,8 +184,8 @@ export function QueueImageMenu({
           {
             key: 'download',
             label: batchSources.length > 1
-              ? 'Download batch'
-              : 'Download',
+              ? '批量下载'
+              : '下载',
             icon: <DownloadIcon className="w-4 h-4" />,
             onClick: handleDownloadClick,
             disabled: loadingWorkflow,
@@ -203,7 +203,7 @@ export function QueueImageMenu({
           },
           {
             key: 're-enqueue',
-            label: 'Re-enqueue',
+            label: '重新排队',
             icon: <ReloadIcon className="w-4 h-4" />,
             onClick: handleReenqueueClick,
             disabled: loadingWorkflow,

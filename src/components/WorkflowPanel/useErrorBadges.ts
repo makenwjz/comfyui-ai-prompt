@@ -30,7 +30,7 @@ export function useErrorBadges(
 
       const errorOrder = errorOrderByNodeId.get(nodeId);
       const badgeLabel =
-        label ?? (errorOrder ? `Error #${errorOrder}` : "Error");
+        label ?? (errorOrder ? `Error #${errorOrder}` : '错误');
 
       setErrorBadgeByNodeId((prev) => ({ ...prev, [nodeId]: badgeLabel }));
       const existingTimeout = errorBadgeTimeoutsRef.current.get(nodeId);

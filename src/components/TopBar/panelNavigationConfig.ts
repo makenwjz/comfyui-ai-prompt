@@ -13,9 +13,9 @@ export interface TopBarPanelNavigationConfig {
 }
 
 const panelLabels: Record<PanelMode, string> = {
-  outputs: 'Outputs',
-  workflow: 'Workflow',
-  queue: 'Queue',
+  outputs: '输出',
+  workflow: '工作流',
+  queue: '队列',
 };
 
 const panelOrder: PanelMode[] = ['outputs', 'workflow', 'queue'];

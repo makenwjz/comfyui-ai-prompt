@@ -75,10 +75,10 @@ export function AddNodeModal({ isOpen, onClose, addInGroupId = null, addInSubgra
     <SearchActionModal
       isOpen={isOpen}
       onClose={onClose}
-      title="Add node"
+      title="添加节点"
       searchQuery={searchQuery}
       onSearchQueryChange={setSearchQuery}
-      searchPlaceholder="Search node types..."
+      searchPlaceholder='搜索节点类型…'
     >
       <div className="flex-1 overflow-auto bg-slate-950/88">
         {filteredTypes.length === 0 && (

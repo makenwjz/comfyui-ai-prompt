@@ -55,7 +55,7 @@ export function UseImageModal({
             : parkedSessions[meta.id]?.currentFilename ?? null;
         return {
           id: meta.id,
-          label: filename ? getDisplayName(filename) : 'Untitled',
+          label: filename ? getDisplayName(filename) : '未命名',
         };
       }),
     [sessions, activeSessionId, parkedSessions, currentFilename],
@@ -122,7 +122,7 @@ export function UseImageModal({
       }
     } catch (err) {
       console.error('Failed to load image into node:', err);
-      setLoadNodeError(err instanceof Error ? err.message : 'Failed to load image.');
+      setLoadNodeError(err instanceof Error ? err.message : '加载图像失败。');
     } finally {
       setLoadingNodeHierarchicalKey(null);
     }
@@ -157,7 +157,7 @@ export function UseImageModal({
           <span>
             {step === 'workflow'
               ? 'Load image into which workflow?'
-              : 'Load image into node'}
+              : '将图像载入节点'}
           </span>
         </div>
         <div className="px-4 pt-3 text-xs text-slate-400">

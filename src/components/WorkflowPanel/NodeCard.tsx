@@ -860,7 +860,7 @@ export const NodeCard = memo(function NodeCard({
         rightSlot={selectionMode ? (
           <SelectionCheckbox
             selected={isNodeSelected}
-            ariaLabel={isNodeSelected ? 'Deselect' : 'Select'}
+            ariaLabel={isNodeSelected ? 'Deselect' : '选择'}
             onClick={(event) => {
               event.stopPropagation();
               toggleSelectionKey(nodeHierarchicalKey);
@@ -932,7 +932,7 @@ export const NodeCard = memo(function NodeCard({
           <div id={`node-content-${node.id}`} className={`node-expanded-content ${isBypassed ? 'opacity-60 grayscale' : ''}`}>
             {isMissingNode ? (
               <div className="missing-node-body px-2 py-3 text-center">
-                <div className="text-sm font-semibold text-red-300">Missing Node</div>
+                <div className="text-sm font-semibold text-red-300">缺失节点</div>
                 <div className="mt-0.5 font-mono text-xs text-slate-400 [overflow-wrap:anywhere]">{node.type}</div>
                 <div className="mt-1 text-xs text-slate-500">Not installed — tap the red icon to install.</div>
               </div>

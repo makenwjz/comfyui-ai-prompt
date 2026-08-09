@@ -24,13 +24,13 @@ const previewMethodOptions: Array<{
 }> = [
   {
     value: 'latent2rgb',
-    label: 'Fast',
-    description: 'Approximate latent2rgb previews',
+    label: '快速',
+    description: '近似 latent2rgb 预览',
   },
   {
     value: 'taesd',
-    label: 'Accurate',
-    description: 'Higher quality TAESD previews',
+    label: '精确',
+    description: '更高质量的 TAESD 预览',
   },
 ];
 
@@ -123,7 +123,7 @@ export function GenerationSettingsPanel({ onBack }: GenerationSettingsPanelProps
     // -m-4 bleeds over the slide panel's p-4; min-h calc(100%+2rem) + p-4 makes
     // the fill span the full padding box (all four edges) while keeping insets.
     <div className="flex flex-col min-h-[calc(100%+2rem)] -m-4 p-4 bg-slate-950">
-      <MenuSubPageHeader title="Preferences" onBack={onBack} />
+      <MenuSubPageHeader title="偏好设置" onBack={onBack} />
 
       <div className="space-y-4">
         <PreferenceSection
@@ -142,7 +142,7 @@ export function GenerationSettingsPanel({ onBack }: GenerationSettingsPanelProps
           {previewEnabled && (
             <div className="px-4 py-3">
               <div className="flex items-start justify-between gap-3">
-                <div className={`text-sm ${menuTextClassName}`}>Method</div>
+                <div className={`text-sm ${menuTextClassName}`}>方法</div>
                 <div className={`text-xs ${menuMutedTextClassName} mt-0.5`}>
                   {previewMethod === 'latent2rgb'
                     ? 'Fast approximate preview'
@@ -234,7 +234,7 @@ export function GenerationSettingsPanel({ onBack }: GenerationSettingsPanelProps
         )}
 
         <div className="pt-2">
-          <div className={menuSectionHeaderClassName}>Notifications</div>
+          <div className={menuSectionHeaderClassName}>通知</div>
           <NotificationsSettings />
         </div>
       </div>

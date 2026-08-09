@@ -281,7 +281,7 @@ export function NodeCardMenu({
           type="button"
           className="w-8 h-8 flex items-center justify-center"
           aria-pressed={connectionHighlightMode !== 'off'}
-          aria-label="Highlight connected nodes"
+          aria-label="高亮连接的节点"
           onClick={handleHighlightConnections}
         >
           <NodeConnectionsIcon
@@ -349,7 +349,7 @@ export function NodeCardMenu({
             items={[
               {
                 key: 'enter-subgraph',
-                label: 'Enter subgraph',
+                label: '进入子图',
                 icon: <ArrowRightIcon className="w-4 h-4" />,
                 onClick: (event) => {
                   event.stopPropagation();
@@ -365,20 +365,20 @@ export function NodeCardMenu({
               },
               {
                 key: 'edit-label',
-                label: 'Edit label',
+                label: '编辑标签',
                 icon: <EditIcon className="w-4 h-4" />,
                 onClick: handleEditLabelClick
               },
               {
                 key: 'edit-set-name',
-                label: 'Edit set name',
+                label: '编辑 Set 名称',
                 icon: <EditIcon className="w-4 h-4" />,
                 onClick: handleEditSetNameClick,
                 hidden: !onEditSetName
               },
               {
                 key: 'change-color',
-                label: 'Change color',
+                label: '更改颜色',
                 icon: (
                   <span
                     className="inline-block w-3 h-3 rounded-full"
@@ -395,7 +395,7 @@ export function NodeCardMenu({
               },
               {
                 key: 'edit-fast-groups-config',
-                label: 'Edit config',
+                label: '编辑配置',
                 icon: <EditIcon className="w-4 h-4" />,
                 onClick: (event) => {
                   event.stopPropagation();
@@ -410,7 +410,7 @@ export function NodeCardMenu({
               },
               {
                 key: 'toggle-bookmark',
-                label: isNodeBookmarked ? 'Remove bookmark' : 'Bookmark node',
+                label: isNodeBookmarked ? '移除书签' : 'Bookmark node',
                 icon: isNodeBookmarked
                   ? <BookmarkOutlineIcon className="w-4 h-4" />
                   : <BookmarkIconSvg className="w-4 h-4 text-amber-500" />,
@@ -427,7 +427,7 @@ export function NodeCardMenu({
               },
               {
                 key: 'select-node',
-                label: 'Select',
+                label: '选择',
                 icon: <CheckIcon className="w-4 h-4" />,
                 onClick: (event) => {
                   event.stopPropagation();
@@ -447,13 +447,13 @@ export function NodeCardMenu({
               },
               {
                 key: 'hide-node',
-                label: 'Hide node',
+                label: '隐藏节点',
                 icon: <EyeOffIcon className="w-4 h-4" />,
                 onClick: handleHideNodeClick
               },
               {
                 key: 'duplicate-node',
-                label: 'Duplicate node',
+                label: '复制节点',
                 icon: <CopyIcon className="w-4 h-4" />,
                 onClick: (event) => {
                   event.stopPropagation();
@@ -465,7 +465,7 @@ export function NodeCardMenu({
                 // PreviewImage → SaveImage. Only shown on PreviewImage nodes
                 // when the parent wired up onConvertImageOutputNode.
                 key: 'convert-to-save-image',
-                label: 'Convert to Save Image',
+                label: '转换为保存图像',
                 icon: <SaveDiskIcon className="w-4 h-4" />,
                 onClick: (event) => {
                   event.stopPropagation();
@@ -477,7 +477,7 @@ export function NodeCardMenu({
               {
                 // SaveImage → PreviewImage. Drops the filename_prefix widget.
                 key: 'convert-to-preview-image',
-                label: 'Convert to Preview Image',
+                label: '转换为预览图像',
                 icon: <EyeIcon className="w-4 h-4" />,
                 onClick: (event) => {
                   event.stopPropagation();
@@ -488,7 +488,7 @@ export function NodeCardMenu({
               },
               {
                 key: 'copy-node',
-                label: 'Copy',
+                label: '复制',
                 icon: <ClipboardIcon className="w-4 h-4" />,
                 onClick: (event) => {
                   event.stopPropagation();
@@ -509,7 +509,7 @@ export function NodeCardMenu({
               },
               {
                 key: 'move-node',
-                label: 'Move',
+                label: '移动',
                 icon: <MoveUpDownIcon className="w-4 h-4" />,
                 onClick: (event) => {
                   event.stopPropagation();
@@ -519,7 +519,7 @@ export function NodeCardMenu({
               },
               {
                 key: 'open-lora-manager',
-                label: 'Open LoRA Manager',
+                label: '打开 LoRA 管理器',
                 icon: <ExternalLinkIcon className="w-4 h-4" />,
                 onClick: handleOpenLoraManagerClick,
                 hidden: !isLoraManagerNode
@@ -531,7 +531,7 @@ export function NodeCardMenu({
               },
               {
                 key: 'pin-single-widget',
-                label: isSingleWidgetPinned ? 'Remove pin' : 'Pin widget',
+                label: isSingleWidgetPinned ? '取消置顶' : '置顶控件',
                 icon: isSingleWidgetPinned
                   ? <PinIconSvg className="w-4 h-4 text-fuchsia-500" />
                   : <PinOutlineIcon className="w-4 h-4" />,
@@ -540,14 +540,14 @@ export function NodeCardMenu({
               },
               {
                 key: 'remove-pin',
-                label: 'Remove pin',
+                label: '取消置顶',
                 icon: <PinIconSvg className="w-4 h-4 text-fuchsia-500" />,
                 onClick: handleRemovePinClick,
                 hidden: !(pinnableWidgets.length > 0 && !singlePinnableWidget && hasPinnedWidget)
               },
               {
                 key: 'pin-widget-submenu',
-                label: 'Pin widget',
+                label: '置顶控件',
                 icon: <PinOutlineIcon className="w-4 h-4" />,
                 rightSlot: (
                   <ChevronRightIcon className={`w-4 h-4 text-slate-400 transition-transform ${pinSubmenuOpen ? 'rotate-90' : ''}`} />
@@ -579,7 +579,7 @@ export function NodeCardMenu({
               },
               {
                 key: 'delete-node',
-                label: 'Delete node',
+                label: '删除节点',
                 icon: <TrashIcon className="w-4 h-4" />,
                 color: 'danger',
                 onClick: (event) => {

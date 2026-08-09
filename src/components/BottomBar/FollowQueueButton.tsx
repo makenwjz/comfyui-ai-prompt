@@ -30,8 +30,8 @@ export function FollowQueueButton({
   }, [viewerOpen, onToggleFollowQueue, onOpenFollowQueue]);
 
   const ariaLabel = useMemo(() => {
-    if (!viewerOpen) return "Open image viewer";
-    return followQueue ? "Disable follow queue" : "Enable follow queue";
+    if (!viewerOpen) return '打开图像查看器';
+    return followQueue ? '关闭队列跟随' : '开启队列跟随';
   }, [viewerOpen, followQueue]);
 
   const buttonClassName = useMemo(() => {

@@ -259,7 +259,7 @@ export function InputFilePicker({
 
   const crumbs = useMemo(() => {
     const result: Array<{ name: string; path: string | null }> = [
-      { name: isOutput ? "Outputs" : "Inputs", path: null },
+      { name: isOutput ? '输出' : '输入', path: null },
     ];
     if (folder) {
       const parts = folder.split("/");
@@ -285,7 +285,7 @@ export function InputFilePicker({
               value={search}
               onChange={setSearch}
               onClear={() => setSearch("")}
-              placeholder={isOutput ? "Search outputs..." : "Search inputs..."}
+              placeholder={isOutput ? '搜索输出…' : "Search inputs..."}
               className="min-w-0 flex-1"
               autoFocus
             />
@@ -381,7 +381,7 @@ export function InputFilePicker({
                   }`}
                   aria-pressed={active}
                 >
-                  {option === "input" ? "Inputs" : "Outputs"}
+                  {option === "input" ? '输入' : '输出'}
                 </button>
               );
             })}
@@ -445,7 +445,7 @@ export function InputFilePicker({
             showContextMenus={false}
           />
 
-          {isLoading && <div className="py-8 text-center text-sm text-slate-400">Loading...</div>}
+          {isLoading && <div className="py-8 text-center text-sm text-slate-400">加载中…</div>}
           {!isLoading && displayedFiles.length === 0 && (
             <div className="py-8 text-center text-sm text-slate-400">
               No matching {isOutput ? "output" : "input"} {noun}s

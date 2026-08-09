@@ -359,12 +359,12 @@ export function MediaViewer({
         // file. Whether it landed on disk is not knowable from an anchor click,
         // so a definite "Downloaded." would be a guess the user may act on.
         if (outcome.started) {
-          showDownloadToast('Download started.', 'success', 2000);
+          showDownloadToast('下载已开始。', 'success', 2000);
         } else {
-          showDownloadToast('Download failed.', 'error', 3000);
+          showDownloadToast('下载失败。', 'error', 3000);
         }
       },
-      () => showDownloadToast('Download failed.', 'error', 3000),
+      () => showDownloadToast('下载失败。', 'error', 3000),
     );
   }, [currentItem, onDownload, resetIdleTimer, showDownloadToast]);
 
@@ -1321,7 +1321,7 @@ export function MediaViewer({
           iconSize={6}
           zIndex={MEDIA_VIEWER_OVERLAY_Z_INDEX}
         />
-        <p className="text-slate-300 mb-2">No images to display</p>
+        <p className="text-slate-300 mb-2">没有可显示的图像</p>
         <p className="text-slate-500 text-sm">images: {items.length}, index: {index}</p>
       </div>,
       document.body
@@ -1510,7 +1510,7 @@ export function MediaViewer({
         {!showLoadingPlaceholder && showImageSpinner && (
           <div
             role="status"
-            aria-label="Loading image"
+            aria-label="加载图像"
             className="image-loading-spinner pointer-events-none absolute inset-0 z-[2] flex items-center justify-center"
           >
             <div className="relative h-24 w-24">

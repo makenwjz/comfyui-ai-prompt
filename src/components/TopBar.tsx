@@ -108,7 +108,7 @@ export function TopBar({ mode = 'workflow' }: TopBarProps) {
     const manualHiddenCount = Object.keys(hiddenItems).length;
     const hasHiddenSubgraphs = Object.values(hiddenItems).some(Boolean);
     if (manualHiddenCount === 0 && !hasHiddenSubgraphs) {
-      return `${totalNodes} nodes ${isDirty ? '[Unsaved]' : ''}`.trim();
+      return `${totalNodes} 个节点 ${isDirty ? '[未保存]' : ''}`.trim();
     }
 
     const hiddenSubgraphNodeCount = hasHiddenSubgraphs
@@ -121,7 +121,7 @@ export function TopBar({ mode = 'workflow' }: TopBarProps) {
       : 0;
 
     const hiddenCount = manualHiddenCount + hiddenSubgraphNodeCount;
-    return `${totalNodes} nodes (${hiddenCount} hidden) ${isDirty ? '[Unsaved]' : ''}`.trim();
+    return `${totalNodes} 个节点 （${hiddenCount} 个隐藏） ${isDirty ? '[未保存]' : ''}`.trim();
   }, [workflow, hiddenItems, isDirty]);
 
   useEffect(() => {
@@ -140,15 +140,15 @@ export function TopBar({ mode = 'workflow' }: TopBarProps) {
   const title = useMemo(() => {
     switch (mode) {
       case 'queue':
-        return 'Queue';
+        return '队列';
       case 'outputs':
-        return outputsSource === 'output' ? 'Outputs' : 'Inputs';
+        return outputsSource === 'output' ? '输出' : '输入';
       case 'workflow':
       default:
         if (currentFilename) {
           return getDisplayName(currentFilename);
         }
-        return workflow ? 'Untitled' : 'ComfyUI Mobile';
+        return workflow ? '未命名' : 'ComfyUI Mobile';
     }
   }, [mode, outputsSource, currentFilename, workflow]);
 

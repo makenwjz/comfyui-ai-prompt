@@ -1544,7 +1544,7 @@ export const WorkflowPanel = memo(function WorkflowPanel({
         // item.children, but nodeCount/bypassedNodeCount remain accurate.
         const hasBypassedNodes = item.bypassedNodeCount > 0;
         const hasEngagedNodes = item.bypassedNodeCount < item.nodeCount;
-        const foldAllLabel = hasExpandedChildren ? "Fold all" : "Unfold all";
+        const foldAllLabel = hasExpandedChildren ? '全部折叠' : '全部展开';
         const handleFoldAll = () => {
           if (!hasExpandedChildren) {
             setItemCollapsed(groupHierarchicalKey, false);
@@ -1832,7 +1832,7 @@ export const WorkflowPanel = memo(function WorkflowPanel({
                 value={searchQuery}
                 onChange={setSearchQuery}
                 onClear={handleClearSearch}
-                placeholder="Search nodes..."
+                placeholder="搜索节点…"
                 inputClassName="comfy-input border-white/10 bg-slate-950/80 text-slate-100 placeholder:text-slate-500 focus:ring-cyan-400"
               />
             </div>
@@ -1850,8 +1850,8 @@ export const WorkflowPanel = memo(function WorkflowPanel({
           {nestedItems.length === 0 ? (
             <div className="flex items-center justify-center h-full text-slate-400">
               <div className="text-center p-6 rounded-xl border border-white/10 bg-slate-900/95">
-                <p className="text-sm font-semibold text-slate-100">No matching nodes</p>
-                <p className="text-xs mt-2">Try a different search.</p>
+                <p className="text-sm font-semibold text-slate-100">没有匹配的节点</p>
+                <p className="text-xs mt-2">请尝试其他搜索词。</p>
               </div>
             </div>
           ) : (
@@ -2029,7 +2029,7 @@ export const WorkflowPanel = memo(function WorkflowPanel({
               <button
                 type="button"
                 className="w-10 h-10 rounded-full border border-white/10 bg-slate-900/70 text-slate-300 shadow-sm backdrop-blur-sm flex items-center justify-center select-none"
-                aria-label="Cycle bookmarks"
+                aria-label="切换书签"
                 onClick={handleBookmarkCycleClick}
               >
                 <CaretDownIcon className="w-4 h-4" />

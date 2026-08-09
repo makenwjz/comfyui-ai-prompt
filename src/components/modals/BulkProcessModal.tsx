@@ -78,7 +78,7 @@ export function BulkProcessModal({ open, items, onClose }: BulkProcessModalProps
     setListError(null);
     listUserWorkflows()
       .then((files) => setWorkflowFiles(files.filter((f) => f.type === 'file')))
-      .catch((err) => setListError(err instanceof Error ? err.message : 'Failed to list workflows'))
+      .catch((err) => setListError(err instanceof Error ? err.message : '获取工作流列表失败'))
       .finally(() => setListLoading(false));
   }, [open]);
 
@@ -113,7 +113,7 @@ export function BulkProcessModal({ open, items, onClose }: BulkProcessModalProps
         setStep('node');
       }
     } catch (err) {
-      setWorkflowWarning(err instanceof Error ? err.message : 'Failed to load workflow.');
+      setWorkflowWarning(err instanceof Error ? err.message : '加载工作流失败。');
     } finally {
       setWorkflowBusy(false);
     }
@@ -224,7 +224,7 @@ export function BulkProcessModal({ open, items, onClose }: BulkProcessModalProps
               <div className="px-4 py-3 text-sm text-red-400">{listError}</div>
             )}
             {!listLoading && !listError && workflowFiles.length === 0 && (
-              <div className="px-4 py-3 text-sm text-slate-400">No saved workflows found.</div>
+              <div className="px-4 py-3 text-sm text-slate-400">未找到已保存的工作流。</div>
             )}
             {workflowFiles.map((file) => (
               <button
@@ -323,7 +323,7 @@ export function BulkProcessModal({ open, items, onClose }: BulkProcessModalProps
                 onClick={handleRun}
                 disabled={running}
               >
-                {running ? 'Queuing…' : 'Run'}
+                {running ? 'Queuing…' : '运行'}
               </button>
             </>
           ) : (
@@ -332,7 +332,7 @@ export function BulkProcessModal({ open, items, onClose }: BulkProcessModalProps
               onClick={onClose}
               disabled={running}
             >
-              {summary ? 'Done' : 'Close'}
+              {summary ? '完成' : '关闭'}
             </button>
           )}
         </div>

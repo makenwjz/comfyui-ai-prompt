@@ -345,7 +345,7 @@ function queueWorkflowLabel(
 ): string {
   if (filename) return workflowDisplayName(filename);
   if (source?.type === "template") return source.templateName;
-  return "Untitled";
+  return '未命名';
 }
 
 // Monotonic recency stamp for streaming queue latent previews (see

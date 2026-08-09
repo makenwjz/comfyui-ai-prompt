@@ -78,7 +78,7 @@ export function MissingNodesDialog() {
       actionsLayout="stack"
       actions={[
         {
-          label: 'Install missing nodes',
+          label: '安装缺失节点',
           variant: 'primary',
           autoFocus: true,
           onClick: () => {
@@ -86,7 +86,7 @@ export function MissingNodesDialog() {
             dismiss();
           },
         },
-        { label: 'Dismiss', variant: 'secondary', onClick: dismiss },
+        { label: '关闭', variant: 'secondary', onClick: dismiss },
       ]}
     />
   );

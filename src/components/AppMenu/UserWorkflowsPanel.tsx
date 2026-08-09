@@ -142,10 +142,10 @@ export function UserWorkflowsPanel({
   };
 
   const folderDisplayName = isSearching
-    ? 'Search Results'
+    ? '搜索结果'
     : isInSubfolder
       ? currentFolder.substring(currentFolder.lastIndexOf('/') + 1)
-      : 'My Workflows';
+      : '我的工作流';
 
   // Path of the current folder relative to the workflows root ('' at root).
   const currentRelDir = currentFolder.replace(/^workflows\/?/, '');
@@ -213,7 +213,7 @@ export function UserWorkflowsPanel({
     return [
       {
         key: 'bookmark',
-        label: isBookmarked ? 'Remove bookmark' : 'Bookmark',
+        label: isBookmarked ? '移除书签' : 'Bookmark',
         icon: isBookmarked ? (
           <BookmarkIconSvg className="w-4 h-4 text-amber-500" />
         ) : (
@@ -223,7 +223,7 @@ export function UserWorkflowsPanel({
       },
       {
         key: 'hide',
-        label: isHidden ? 'Unhide' : 'Hide',
+        label: isHidden ? '取消隐藏' : '隐藏',
         icon: isHidden ? (
           <EyeIcon className="w-4 h-4" />
         ) : (
@@ -236,19 +236,19 @@ export function UserWorkflowsPanel({
       },
       {
         key: 'rename',
-        label: 'Rename',
+        label: '重命名',
         icon: <EditIcon className="w-4 h-4" />,
         onClick: () => setRenameTarget(file),
       },
       {
         key: 'move',
-        label: 'Move',
+        label: '移动',
         icon: <MoveUpDownIcon className="w-4 h-4" />,
         onClick: () => setMoveTarget(file),
       },
       {
         key: 'delete',
-        label: 'Delete',
+        label: '删除',
         icon: <TrashIcon className="w-4 h-4" />,
         color: 'danger',
         onClick: () => setDeleteTarget(file),
@@ -286,7 +286,7 @@ export function UserWorkflowsPanel({
               <SearchBar
                 value={search}
                 onChange={setSearch}
-                placeholder="Search"
+                placeholder="搜索"
                 inputClassName={menuInputClassName}
               />
             </div>
@@ -313,7 +313,7 @@ export function UserWorkflowsPanel({
               items={[
                 {
                   key: 'new-folder',
-                  label: 'New folder',
+                  label: '新建文件夹',
                   icon: <PlusIcon className="w-4 h-4" />,
                   onClick: () => setAddFolderOpen(true),
                 },
@@ -341,7 +341,7 @@ export function UserWorkflowsPanel({
               ? 'No bookmarks here'
               : userWorkflows.length === 0
                 ? 'No saved workflows yet'
-                : 'Empty folder'}
+                : '空文件夹'}
         </p>
       ) : (
         <div className="space-y-2 overflow-y-auto flex-1">
@@ -414,7 +414,7 @@ export function UserWorkflowsPanel({
 
       {addFolderOpen && (
         <NameDialog
-          title="New folder"
+          title="新建文件夹"
           confirmLabel="Create"
           initialValue=""
           onConfirm={handleCreateFolder}
@@ -423,8 +423,8 @@ export function UserWorkflowsPanel({
       )}
       {renameTarget && (
         <NameDialog
-          title={renameTarget.type === 'directory' ? 'Rename folder' : 'Rename workflow'}
-          confirmLabel="Rename"
+          title={renameTarget.type === 'directory' ? '重命名文件夹' : '重命名工作流'}
+          confirmLabel='重命名'
           initialValue={
             renameTarget.type === 'directory'
               ? renameTarget.name
@@ -451,8 +451,8 @@ export function UserWorkflowsPanel({
               : `"${deleteTarget.name.replace(/\.json$/, '')}" will be permanently deleted.`
           }
           actions={[
-            { label: 'Cancel', variant: 'secondary', onClick: () => setDeleteTarget(null) },
-            { label: 'Delete', variant: 'danger', onClick: () => handleDelete(deleteTarget) },
+            { label: '取消', variant: 'secondary', onClick: () => setDeleteTarget(null) },
+            { label: '删除', variant: 'danger', onClick: () => handleDelete(deleteTarget) },
           ]}
           onClose={() => setDeleteTarget(null)}
         />

@@ -14,7 +14,7 @@ export function isUnknownVersion(version?: string): boolean {
 }
 
 export const CUSTOM_NODE_FILTERS = [
-  { label: 'All', value: '' },
+  { label: '全部', value: '' },
   { label: 'Installed', value: 'installed' },
   { label: 'Enabled', value: 'enabled' },
   { label: 'Disabled', value: 'disabled' },
@@ -22,7 +22,7 @@ export const CUSTOM_NODE_FILTERS = [
   { label: 'Not Installed', value: 'not-installed' },
   { label: 'ComfyRegistry', value: 'cnr' },
   { label: 'Non-ComfyRegistry', value: 'unknown' },
-  { label: 'Update Available', value: 'Update' },
+  { label: '有可用更新', value: 'Update' },
   { label: 'In Workflow', value: 'In Workflow' },
   { label: 'Missing', value: 'Missing' },
   { label: 'Favorites', value: 'Favorites' },
@@ -210,11 +210,11 @@ export function getCustomNodeActionOptions(row: CustomNodeRow): CustomNodeAction
   switch (row.action) {
     case 'updatable':
       return [
-        { label: 'Update', mode: 'update' },
+        { label: '更新', mode: 'update' },
         ...(allowSwitch ? [{ label: 'Switch ver', mode: 'switch' } as const] : []),
         ...(allowManage ? [
           { label: 'Disable', mode: 'disable' } as const,
-          { label: 'Uninstall', mode: 'uninstall', destructive: true } as const,
+          { label: '卸载', mode: 'uninstall', destructive: true } as const,
         ] : []),
       ];
     case 'enabled':
@@ -223,19 +223,19 @@ export function getCustomNodeActionOptions(row: CustomNodeRow): CustomNodeAction
         ...(allowSwitch ? [{ label: 'Switch ver', mode: 'switch' } as const] : []),
         ...(allowManage ? [
           { label: 'Disable', mode: 'disable' } as const,
-          { label: 'Uninstall', mode: 'uninstall', destructive: true } as const,
+          { label: '卸载', mode: 'uninstall', destructive: true } as const,
         ] : []),
       ];
     case 'disabled':
     case 'import-fail':
       return [
         ...(allowSwitch ? [{ label: 'Switch ver', mode: 'switch' } as const] : []),
-        ...(allowManage ? [{ label: 'Uninstall', mode: 'uninstall', destructive: true } as const] : []),
+        ...(allowManage ? [{ label: '卸载', mode: 'uninstall', destructive: true } as const] : []),
       ];
     case 'not-installed':
     case 'unknown':
     case 'invalid-installation':
-      return [{ label: 'Install', mode: 'install' }];
+      return [{ label: '安装', mode: 'install' }];
     default:
       return [];
   }

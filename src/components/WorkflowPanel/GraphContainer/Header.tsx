@@ -346,7 +346,7 @@ export function GraphContainerHeader({
       {showSelectionCheckbox ? (
         <SelectionCheckbox
           selected={isContainerSelected}
-          ariaLabel={isContainerSelected ? 'Deselect group' : 'Select group'}
+          ariaLabel={isContainerSelected ? 'Deselect group' : '选择分组'}
           onClick={(event) => {
             event.stopPropagation();
             if (selectionKey) toggleSelectionKey(selectionKey, selectionMemberKeys ?? []);
@@ -418,7 +418,7 @@ export function GraphContainerHeader({
               items={[
                 {
                   key: 'edit-label',
-                  label: 'Edit label',
+                  label: '编辑标签',
                   icon: <EditIcon className="w-4 h-4" />,
                   onClick: (event) => {
                     event.stopPropagation();
@@ -429,7 +429,7 @@ export function GraphContainerHeader({
                 },
                 {
                   key: 'change-color',
-                  label: 'Change color',
+                  label: '更改颜色',
                   icon: (
                     <span
                       className="inline-block w-3 h-3 rounded-full"
@@ -463,7 +463,7 @@ export function GraphContainerHeader({
                 },
                 {
                   key: 'toggle-bookmark',
-                  label: isBookmarked ? "Remove bookmark" : "Bookmark",
+                  label: isBookmarked ? '移除书签' : "Bookmark",
                   icon: <BookmarkIconSvg className="w-4 h-4 text-amber-500" />,
                   onClick: (event) => {
                     event.stopPropagation();
@@ -474,7 +474,7 @@ export function GraphContainerHeader({
                 },
                 {
                   key: 'select-group',
-                  label: 'Select',
+                  label: '选择',
                   icon: <CheckIcon className="w-4 h-4" />,
                   onClick: (event) => {
                     event.stopPropagation();
@@ -488,7 +488,7 @@ export function GraphContainerHeader({
                 },
                 {
                   key: 'add-node',
-                  label: 'Add node',
+                  label: '添加节点',
                   icon: <PlusIcon className="w-4 h-4" />,
                   onClick: (event) => {
                     event.stopPropagation();
@@ -499,7 +499,7 @@ export function GraphContainerHeader({
                 {
                   key: 'fold-all',
                   label: foldAllLabel,
-                  icon: foldAllLabel === "Fold all"
+                  icon: foldAllLabel === '全部折叠'
                     ? <CaretRightIcon className="w-4 h-4" />
                     : <CaretDownIcon className="w-4 h-4" />,
                   onClick: (event) => {
@@ -507,11 +507,11 @@ export function GraphContainerHeader({
                     onToggleFoldAll();
                     closeMenu();
                   },
-                  hidden: isCollapsed && foldAllLabel === "Unfold all"
+                  hidden: isCollapsed && foldAllLabel === '全部展开'
                 },
                 {
                   key: 'bypass-all',
-                  label: 'Bypass all nodes',
+                  label: '旁路所有节点',
                   icon: <BypassToggleIcon isBypassed className="w-4 h-4" />,
                   onClick: (event) => {
                     event.stopPropagation();
@@ -522,7 +522,7 @@ export function GraphContainerHeader({
                 },
                 {
                   key: 'unbypass-all',
-                  label: 'Engage all nodes',
+                  label: '启用所有节点',
                   icon: <BypassToggleIcon isBypassed={false} className="w-4 h-4" />,
                   onClick: (event) => {
                     event.stopPropagation();
@@ -533,7 +533,7 @@ export function GraphContainerHeader({
                 },
                 {
                   key: 'show-hidden-nodes',
-                  label: 'Show hidden nodes',
+                  label: '显示隐藏节点',
                   icon: <EyeOffIcon className="w-4 h-4" />,
                   onClick: (event) => {
                     event.stopPropagation();

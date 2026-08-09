@@ -47,7 +47,7 @@ function sessionDisplayLabel(
 ): string {
   if (filename) return getDisplayName(filename);
   if (source && source.type === 'template') return source.templateName;
-  return 'Untitled';
+  return '未命名';
 }
 
 /** Small circular-progress ring wrapping the left-slot indicator. */
@@ -164,7 +164,7 @@ function WorkflowSessionTab({
         <span
           className="shrink-0 text-red-400"
           role="img"
-          aria-label="This workflow's last run errored"
+          aria-label="此工作流的最后一次运行出错"
           title="This workflow's last run errored — open the tab to see the error"
         >
           <WarningTriangleIcon className="w-3.5 h-3.5" />
@@ -179,7 +179,7 @@ function WorkflowSessionTab({
           <span
             className="shrink-0 w-3 h-3 rounded-full border-2 border-cyan-300/30 border-t-cyan-300 animate-spin"
             role="status"
-            aria-label="Saving"
+            aria-label="保存中"
           />
         ) : view.isModified ? (
           <span className="shrink-0 text-cyan-300 text-[20px] font-bold leading-none" aria-hidden="true">
@@ -197,7 +197,7 @@ function WorkflowSessionTab({
           }}
           className="text-slate-400 hover:text-slate-100 flex items-center justify-center"
           aria-label={`Close ${view.label}${view.isModified ? ' with unsaved changes' : ''}`}
-          title={view.isModified ? 'Close workflow with unsaved changes' : 'Close workflow'}
+          title={view.isModified ? '关闭包含未保存更改的工作流' : '关闭工作流'}
         >
           <CloseIcon className="w-3.5 h-3.5" />
         </button>
@@ -510,7 +510,7 @@ export function WorkflowTabline({ showTabs = true }: WorkflowTablineProps) {
               selected tab is hidden under that side, else the top-bar color. */}
           <button
             type="button"
-            aria-label="Scroll to first tab"
+            aria-label="滚动到第一个标签页"
             onClick={scrollLeftEdge}
             className={`absolute top-1/2 left-2 -translate-y-1/2 w-6 h-6 rounded-full border shadow flex items-center justify-center text-white transition-colors duration-200 ${
               activeHiddenSide === 'left'
@@ -528,7 +528,7 @@ export function WorkflowTabline({ showTabs = true }: WorkflowTablineProps) {
           </button>
           <button
             type="button"
-            aria-label="Scroll to last tab"
+            aria-label="滚动到最后一个标签页"
             onClick={scrollRightEdge}
             className={`absolute top-1/2 right-2 -translate-y-1/2 w-6 h-6 rounded-full border shadow flex items-center justify-center text-white transition-colors duration-200 ${
               activeHiddenSide === 'right'
@@ -577,7 +577,7 @@ export function WorkflowTabline({ showTabs = true }: WorkflowTablineProps) {
                     className={`shrink-0 text-xs font-semibold ${
                       view.isModified ? 'text-cyan-300' : 'text-slate-500'
                     }`}
-                    title={view.isModified ? 'Unsaved changes' : 'No unsaved changes'}
+                    title={view.isModified ? '未保存的更改' : 'No unsaved changes'}
                   >
                     {view.isModified ? '* unsaved' : 'saved'}
                   </span>
@@ -610,14 +610,14 @@ export function WorkflowTabline({ showTabs = true }: WorkflowTablineProps) {
           }
           actions={[
             {
-              label: 'Cancel',
+              label: '取消',
               onClick: () => setCloseConfirmTarget(null),
               variant: 'secondary',
             },
             {
               label: closeConfirmTarget.action === 'makeRoom'
                 ? 'Discard and load'
-                : 'Close without saving',
+                : '不保存直接关闭',
               onClick: confirmCloseSession,
               variant: 'danger',
               autoFocus: true,

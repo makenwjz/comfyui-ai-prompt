@@ -39,9 +39,9 @@ export function SkipButton() {
     <button
       onClick={handleSkip}
       disabled={isSkipping}
-      title="Skip to next iteration"
+      title="跳到下一次迭代"
       className={`${chromeBarButtonClassName} bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 active:bg-cyan-500/25 disabled:opacity-70`}
-      aria-label="Skip to next iteration"
+      aria-label="跳到下一次迭代"
     >
       <SkipForwardIcon className="w-6 h-6" />
     </button>

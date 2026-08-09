@@ -83,3 +83,4 @@ export { ClockIcon } from './ClockIcon';
 export { GearIcon } from './GearIcon';
 export { MegaphoneIcon } from './MegaphoneIcon';
 export { StarIcon } from './StarIcon';
+export { SparklesIcon } from './SparklesIcon';

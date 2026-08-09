@@ -309,7 +309,7 @@ export function TagAutocompleteTextarea({
           >
             <button
               type="button"
-              aria-label="Dismiss autocomplete"
+              aria-label="关闭自动补全"
               className="absolute -right-3 -top-3 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-slate-800 text-slate-300 shadow-md hover:bg-slate-700 hover:text-white"
               onMouseDown={(e) => {
                 // Keep the textarea focused; the tap should only close the list.

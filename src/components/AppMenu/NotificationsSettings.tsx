@@ -27,7 +27,7 @@ function WebNotifications() {
         <div className="flex items-start gap-3">
           <GearIcon className={menuIconClassName} />
           <div className="flex-1">
-            <div className={menuTextClassName}>Generation complete alerts</div>
+            <div className={menuTextClassName}>生成完成提醒</div>
             <div className={`text-sm ${menuMutedTextClassName}`}>
               Get a push notification when a generation finishes — even with the app closed.
             </div>

@@ -125,7 +125,7 @@ function FileCardComponent({
             file.type === 'video' ? (
               <VideoCameraIcon className="w-5 h-5 text-slate-400" />
             ) : (
-              <span className="text-xs font-bold">IMG</span>
+              <span className="text-xs font-bold">图</span>
             )
           )}
         </div>

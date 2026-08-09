@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 
-interface DialogAction {
+export interface DialogAction {
   label: string;
   onClick: () => void;
   className?: string;

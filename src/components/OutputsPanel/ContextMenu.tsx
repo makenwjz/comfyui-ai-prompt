@@ -49,25 +49,25 @@ export function OutputsContextMenu({
     },
     {
       key: 'select',
-      label: 'Select',
+      label: '选择',
       icon: <CheckIcon className="w-4 h-4" />,
       onClick: () => handleSelectSingle()
     },
     {
       key: 'move',
-      label: 'Move',
+      label: '移动',
       icon: <FolderIcon className="w-4 h-4" />,
       onClick: () => handleMoveSingle()
     },
     {
       key: 'rename',
-      label: 'Rename',
+      label: '重命名',
       icon: <EditIcon className="w-4 h-4" />,
       onClick: () => handleRenameRequest()
     },
     {
       key: 'hide',
-      label: menuTarget.file.hiddenSelf ? 'Unhide' : 'Hide',
+      label: menuTarget.file.hiddenSelf ? 'Unhide' : '隐藏',
       icon: menuTarget.file.hiddenSelf
         ? <EyeIcon className="w-4 h-4" />
         : <EyeOffIcon className="w-4 h-4" />,
@@ -78,28 +78,28 @@ export function OutputsContextMenu({
     },
     {
       key: 'load-workflow',
-      label: 'Load workflow',
+      label: '加载工作流',
       icon: <WorkflowIcon className="w-4 h-4" />,
       onClick: () => handleLoadWorkflow(),
       hidden: menuTarget.file.type !== 'image'
     },
     {
       key: 'use-in-workflow',
-      label: 'Use in workflow',
+      label: '在工作流中使用',
       icon: <ThickArrowRightIcon className="w-4 h-4" />,
       onClick: () => handleLoadInWorkflow(),
       hidden: menuTarget.file.type !== 'image'
     },
     {
       key: 'download',
-      label: 'Download',
+      label: '下载',
       icon: <DownloadDeviceIcon className="w-4 h-4" />,
       onClick: () => handleDownload(),
       hidden: menuTarget.file.type === 'folder'
     },
     {
       key: 'delete',
-      label: 'Delete',
+      label: '删除',
       icon: <TrashIcon className="w-4 h-4" />,
       onClick: () => handleDeleteRequest(),
       color: 'danger' as const

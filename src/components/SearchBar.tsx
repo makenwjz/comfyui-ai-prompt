@@ -21,7 +21,7 @@ export function SearchBar({
   onChange,
   onClear,
   onSubmit,
-  placeholder = 'Search...',
+  placeholder = '搜索…',
   autoFocus = false,
   className = '',
   inputClassName = '',
@@ -63,7 +63,7 @@ export function SearchBar({
             onChange('');
           }}
           className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-100"
-          aria-label="Clear search"
+          aria-label="清除搜索"
         >
           <XMarkIcon className="w-4 h-4" />
         </button>

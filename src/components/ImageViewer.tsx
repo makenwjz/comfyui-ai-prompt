@@ -380,7 +380,7 @@ export function ImageViewer({ onClose }: ImageViewerProps) {
       }
     } catch (err) {
       console.error('Failed to delete file:', err);
-      window.alert('Failed to delete file.');
+      window.alert('删除文件失败。');
     } finally {
       setDeleteTarget(null);
     }
@@ -435,7 +435,7 @@ export function ImageViewer({ onClose }: ImageViewerProps) {
       return loaded;
     } catch (err) {
       console.error('Failed to load workflow from file:', err);
-      window.alert('Failed to load workflow from file.');
+      window.alert('从文件加载工作流失败。');
       return false;
     } finally {
       setLoadWorkflowTarget(null);
@@ -537,7 +537,7 @@ export function ImageViewer({ onClose }: ImageViewerProps) {
         showLoadingPlaceholder={showLoadingPlaceholder}
         loadingPreviewSrc={loadingPreviewSrc}
         loadingProgress={displayProgress}
-        loadingLabel={isGenerating ? `${displayProgress}%` : 'Waiting for output'}
+        loadingLabel={isGenerating ? `${displayProgress}%` : '等待输出'}
         loadWorkflowProgress={loadWorkflowProgress}
         initialScale={initialScale}
         initialTranslate={initialTranslate}
@@ -549,16 +549,16 @@ export function ImageViewer({ onClose }: ImageViewerProps) {
           fullscreen
           background="translucent"
           onClose={() => setLoadWorkflowTarget(null)}
-          title="Unsaved changes"
+          title="未保存的更改"
           description="Are you sure you want to load this workflow? You have unsaved changes."
           actions={[
             {
-              label: 'Cancel',
+              label: '取消',
               onClick: () => setLoadWorkflowTarget(null),
               variant: 'secondary'
             },
             {
-              label: 'Continue',
+              label: '继续',
               autoFocus: true,
               onClick: () => {
                 void (async () => {
@@ -585,16 +585,16 @@ export function ImageViewer({ onClose }: ImageViewerProps) {
           fullscreen
           background="translucent"
           onClose={() => setDeleteTarget(null)}
-          title="Delete file?"
+          title="删除文件？"
           description={`This will permanently delete "${deleteTarget.file.name}" from the server. This cannot be undone.`}
           actions={[
             {
-              label: 'Cancel',
+              label: '取消',
               onClick: () => setDeleteTarget(null),
               variant: 'secondary'
             },
             {
-              label: 'Delete',
+              label: '删除',
               autoFocus: true,
               onClick: () => { void handleDeleteConfirm(); },
               variant: 'danger'

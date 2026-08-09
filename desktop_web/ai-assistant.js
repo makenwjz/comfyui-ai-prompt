@@ -55,6 +55,93 @@ function collectLoraContext() {
   return names.length ? "工作流中的 LoRA：" + names.join("、") : "";
 }
 
+const LORA_NODE_RE = /lora/i;
+const NEGATIVE_RE = /negative|负面|负向/i;
+
+function findPositivePromptNode() {
+  const nodes = app.graph ? app.graph._nodes : [];
+  const candidates = nodes.filter((n) => n && n.type && NODE_NAME_RE.test(n.type));
+  if (!candidates.length) return null;
+
+  const linkMap = new Map();
+  for (const l of app.graph?.links || []) linkMap.set(l.id, l);
+  const nodeById = new Map();
+  for (const n of nodes) nodeById.set(n.id, n);
+
+  const classify = (node) => {
+    for (const out of node.outputs || []) {
+      for (const linkId of out.links || []) {
+        const link = linkMap.get(linkId);
+        if (!link) continue;
+        const target = nodeById.get(link.target_id);
+        if (!target) continue;
+        const input = target.inputs ? target.inputs[link.target_slot] : null;
+        const inName = String(input?.name || "").toLowerCase();
+        if (inName.includes("negative")) return "negative";
+        if (inName.includes("positive")) return "positive";
+      }
+    }
+    return "unknown";
+  };
+
+  const positive = candidates.find((n) => classify(n) === "positive");
+  if (positive) return positive;
+
+  const fallback = candidates.find(
+    (n) =>
+      classify(n) !== "negative" &&
+      !NEGATIVE_RE.test(String(n.title || "")) &&
+      !NEGATIVE_RE.test(n.type)
+  );
+  return fallback || candidates[0] || null;
+}
+
+function getPromptWidget(node) {
+  if (!node) return null;
+  return (node.widgets || []).find((w) => WIDGET_NAME_RE.test(w.name));
+}
+
+function appendTextToPrompt(node, widget, text) {
+  if (!node || !widget || !text) return;
+  const current = typeof widget.value === "string" ? widget.value : "";
+  if (current.trim() && current.includes(text)) return;
+  const merged = current.trim() ? `${current.trim()}\n${text}` : text;
+  setWidgetText(node, widget, merged);
+  debugLog("LoRA trigger words appended to", node.type, node.id);
+}
+
+async function maybeAppendLoraDescription(loraName) {
+  if (!loraName) return;
+  try {
+    const res = await fetch(
+      `/mobile/api/lora-description?name=${encodeURIComponent(loraName)}`,
+      { headers: { "Accept": "application/json" } }
+    );
+    const data = await res.json().catch(() => ({}));
+    const text = typeof data.description === "string" ? data.description.trim() : "";
+    if (!text) return;
+    const node = findPositivePromptNode();
+    const widget = getPromptWidget(node);
+    appendTextToPrompt(node, widget, text);
+  } catch (e) {
+    debugLog("lora-description failed:", e.message);
+  }
+}
+
+function hookLoraWidget(node) {
+  const widget = (node.widgets || []).find((w) => /name/i.test(w.name));
+  if (!widget || widget._mfLoraHooked) return;
+  widget._mfLoraHooked = true;
+  const origCallback = widget.callback;
+  widget.callback = function (value) {
+    const r = origCallback ? origCallback.apply(this, arguments) : undefined;
+    if (typeof value === "string" && value.trim()) {
+      void maybeAppendLoraDescription(value.trim());
+    }
+    return r;
+  };
+}
+
 function setWidgetText(node, widget, text) {
   widget.value = text;
   if (widget.callback) {
@@ -203,8 +290,11 @@ function scheduleMount(node) {
 function scanExistingNodes() {
   const nodes = app.graph ? app.graph._nodes : [];
   for (const n of nodes) {
-    if (n && n.type && NODE_NAME_RE.test(n.type)) {
+    if (!n || !n.type) continue;
+    if (NODE_NAME_RE.test(n.type)) {
       scheduleMount(n);
+    } else if (LORA_NODE_RE.test(n.type)) {
+      hookLoraWidget(n);
     }
   }
 }
@@ -308,12 +398,19 @@ function openPanel() {
   };
 
   apiCall(API.status).then((st) => {
-    if (st && st.configured !== false) {
+    const ok = st && st.configured !== false;
+    if (ok) {
       setStatus(`就绪 · ${st.model || "AI"}${st.vision_model ? " · 看图" : ""}`, true);
     } else {
-      setStatus("未配置（检查 ai_config.json）", false);
+      setStatus("未配置，点右上角 ⚙ 设置 API", false);
     }
-  }).catch((e) => setStatus("状态获取失败: " + e.message, false));
+    genBtn.disabled = !ok;
+    rewriteBtn.disabled = !ok;
+  }).catch((e) => {
+    setStatus("状态获取失败: " + e.message, false);
+    genBtn.disabled = false;
+    rewriteBtn.disabled = false;
+  });
 
   genBtn.addEventListener("click", async () => {
     const idea = ideaInput.value.trim();
@@ -686,13 +783,21 @@ app.registerExtension({
   },
   beforeRegisterNodeDef(nodeType, nodeData) {
     const name = nodeData?.name || nodeType?.comfyClass || "";
-    if (!NODE_NAME_RE.test(name)) return;
-    debugLog("hook node type:", name);
-    const orig = nodeType.prototype.onNodeCreated;
-    nodeType.prototype.onNodeCreated = function () {
-      const r = orig ? orig.apply(this, arguments) : undefined;
-      scheduleMount(this);
-      return r;
-    };
+    if (NODE_NAME_RE.test(name)) {
+      debugLog("hook node type:", name);
+      const orig = nodeType.prototype.onNodeCreated;
+      nodeType.prototype.onNodeCreated = function () {
+        const r = orig ? orig.apply(this, arguments) : undefined;
+        scheduleMount(this);
+        return r;
+      };
+    } else if (LORA_NODE_RE.test(name)) {
+      const orig = nodeType.prototype.onNodeCreated;
+      nodeType.prototype.onNodeCreated = function () {
+        const r = orig ? orig.apply(this, arguments) : undefined;
+        hookLoraWidget(this);
+        return r;
+      };
+    }
   },
 });

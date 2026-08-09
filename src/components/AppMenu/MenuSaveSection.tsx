@@ -43,7 +43,7 @@ export function MenuSaveSection({
         className={menuSectionHeaderClassName}
         aria-expanded={open}
       >
-        <span>Save Workflow</span>
+        <span>保存工作流</span>
         <CaretDownIcon className={`${menuChevronClassName} ${open ? 'rotate-0' : '-rotate-90'}`} />
       </button>
       <CollapsibleMenuSection open={open}>
@@ -67,7 +67,7 @@ export function MenuSaveSection({
             className={menuSurfaceButtonClassName}
           >
             <SaveAsIcon className={menuIconClassName} />
-            <span className={`${menuTextClassName} flex-1 truncate`}>Save As...</span>
+            <span className={`${menuTextClassName} flex-1 truncate`}>另存为…</span>
             <span className={menuArrowClassName}>&rarr;</span>
           </button>
         </div>

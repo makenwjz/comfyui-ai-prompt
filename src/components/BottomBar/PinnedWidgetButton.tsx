@@ -17,7 +17,7 @@ export function PinnedWidgetButton() {
           ? 'bg-fuchsia-500 border border-fuchsia-500 text-white'
           : appChromeIconButtonClassName
       }`}
-      aria-label={pinOverlayOpen ? 'Close pin editor' : 'Open pin editor'}
+      aria-label={pinOverlayOpen ? '关闭置顶编辑器' : 'Open pin editor'}
     >
       <PinIconSvg className="w-6 h-6" />
     </button>

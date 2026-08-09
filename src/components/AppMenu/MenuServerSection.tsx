@@ -176,7 +176,7 @@ export function MenuServerSection({
         className={menuSectionHeaderClassName}
         aria-expanded={open}
       >
-        <span>Server</span>
+        <span>服务器</span>
         <CaretDownIcon className={`${menuChevronClassName} ${open ? 'rotate-0' : '-rotate-90'}`} />
       </button>
       <CollapsibleMenuSection open={open}>
@@ -196,7 +196,7 @@ export function MenuServerSection({
             className={menuSurfaceButtonClassName}
           >
             <DownloadDeviceIcon className={menuIconClassName} />
-            <span className={menuTextClassName}>Custom nodes</span>
+            <span className={menuTextClassName}>自定义节点</span>
           </button>
 
           <MenuRefreshMetadataButton />
@@ -206,7 +206,7 @@ export function MenuServerSection({
             className={menuSurfaceButtonClassName}
           >
             <GearIcon className={menuIconClassName} />
-            <span className={menuTextClassName}>Preferences</span>
+            <span className={menuTextClassName}>偏好设置</span>
           </button>
 
           <button

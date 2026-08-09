@@ -132,7 +132,7 @@ export function NumberControl({
           type="button"
           onClick={() => adjust(-step)}
           className={buttonClassName}
-          aria-label="Decrease value"
+          aria-label="减少数值"
           disabled={disabled}
         >
           <MinusIcon className="w-4 h-4" />
@@ -141,7 +141,7 @@ export function NumberControl({
           type="button"
           onClick={() => adjust(step)}
           className={buttonClassName}
-          aria-label="Increase value"
+          aria-label="增加数值"
           disabled={disabled}
         >
           <PlusIcon className="w-4 h-4" />

@@ -54,7 +54,7 @@ export function TemplatesPanel({
 
   return (
     <div className="flex flex-col h-full">
-      <MenuSubPageHeader title="Templates" onBack={onBack} />
+      <MenuSubPageHeader title="模板" onBack={onBack} />
       <MenuErrorNotice error={error} onDismiss={onDismissError} />
 
       {!loading && hasTemplates && (
@@ -63,7 +63,7 @@ export function TemplatesPanel({
             <SearchBar
               value={search}
               onChange={setSearch}
-              placeholder="Search"
+              placeholder="搜索"
               inputClassName={menuInputClassName}
             />
           </div>
@@ -92,7 +92,7 @@ export function TemplatesPanel({
           <LoadingSpinner />
         </div>
       ) : !hasTemplates ? (
-        <p className={`${menuMutedTextClassName} text-center py-8`}>No templates available</p>
+        <p className={`${menuMutedTextClassName} text-center py-8`}>没有可用模板</p>
       ) : filteredEntries.length === 0 ? (
         <p className={`${menuMutedTextClassName} text-center py-8`}>
           {favoritesOnly && !search.trim() ? 'No bookmarked templates' : 'No matching templates'}
@@ -126,7 +126,7 @@ export function TemplatesPanel({
                         type="button"
                         onClick={() => toggleFavorite(favKey)}
                         aria-pressed={isBookmarked}
-                        aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark'}
+                        aria-label={isBookmarked ? '移除书签' : 'Bookmark'}
                         className={`w-9 h-9 mr-2 flex items-center justify-center rounded-lg shrink-0 transition-colors hover:bg-white/10 ${
                           isBookmarked ? 'text-amber-500' : 'text-slate-400'
                         }`}

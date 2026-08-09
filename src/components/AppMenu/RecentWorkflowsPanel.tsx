@@ -28,7 +28,7 @@ function getSourceLabel(entry: RecentWorkflowEntry): string | null {
   switch (entry.source.type) {
     case 'user': return null;
     case 'template': return 'Template';
-    case 'history': return 'History';
+    case 'history': return '历史';
     case 'file':
       switch (entry.source.assetSource) {
         case 'input': return 'Input';
@@ -128,7 +128,7 @@ export function RecentWorkflowsPanel({
   return (
     <div className="flex flex-col h-full">
       <MenuSubPageHeader
-        title="Recent"
+        title="最近"
         onBack={onBack}
         rightElement={entries.length > 0 ? (
           <button
@@ -143,7 +143,7 @@ export function RecentWorkflowsPanel({
       {entries.length === 0 ? (
         <div className={`flex flex-col items-center justify-center py-12 ${menuMutedTextClassName}`}>
           <ClockIcon className="w-10 h-10 mb-3 text-slate-600" />
-          <p className="text-sm">No recent workflows</p>
+          <p className="text-sm">没有最近的工作流</p>
         </div>
       ) : (
         <div className="space-y-2 overflow-y-auto flex-1">
@@ -175,7 +175,7 @@ export function RecentWorkflowsPanel({
                     {unavailable.has(i) && (
                       <>
                         <span className="text-slate-600">&middot;</span>
-                        <span className="text-red-300">File missing</span>
+                        <span className="text-red-300">文件缺失</span>
                       </>
                     )}
                   </div>

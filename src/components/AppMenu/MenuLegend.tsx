@@ -24,7 +24,7 @@ function getLegendItems(): LegendItemProps[] {
           Run
         </div>
       ),
-      title: 'Run',
+      title: '运行',
       description: 'Execute current workflow'
     },
     {
@@ -70,7 +70,7 @@ function getLegendItems(): LegendItemProps[] {
         </div>
       ),
       title: 'Trace Connections',
-      description: 'Highlight connected nodes'
+      description: '高亮连接的节点'
     },
     {
       icon: (
@@ -78,8 +78,8 @@ function getLegendItems(): LegendItemProps[] {
           <CaretDownIcon className="w-6 h-6" />
         </div>
       ),
-      title: 'Fold / Unfold',
-      description: 'Collapse or expand node card'
+      title: '折叠 / 展开',
+      description: '折叠或展开节点卡片'
     },
     {
       icon: (
@@ -87,8 +87,8 @@ function getLegendItems(): LegendItemProps[] {
           <CloseIcon className="w-5 h-5" />
         </div>
       ),
-      title: 'Bypass',
-      description: 'Skip node execution'
+      title: '旁路',
+      description: '跳过节点执行'
     },
     {
       icon: (
@@ -96,8 +96,8 @@ function getLegendItems(): LegendItemProps[] {
           <EyeOffIcon className="w-5 h-5" />
         </div>
       ),
-      title: 'Hide',
-      description: 'Hide node from view'
+      title: '隐藏',
+      description: '从视图中隐藏节点'
     },
     {
       icon: (
@@ -105,8 +105,8 @@ function getLegendItems(): LegendItemProps[] {
           <EyeIcon className="w-5 h-5" />
         </div>
       ),
-      title: 'Show',
-      description: 'Make node visible again'
+      title: '显示',
+      description: '让节点重新可见'
     },
     {
       icon: (
@@ -114,8 +114,8 @@ function getLegendItems(): LegendItemProps[] {
           <PinOutlineIcon className="w-5 h-5" />
         </div>
       ),
-      title: 'Pin widget',
-      description: 'Pin widget to bottom bar'
+      title: '置顶控件',
+      description: '置顶控件到底部栏'
     },
     {
       icon: (
@@ -128,8 +128,8 @@ function getLegendItems(): LegendItemProps[] {
           </span>
         </div>
       ),
-      title: 'Pop out widget',
-      description: 'Move a widget value into its own connected input node'
+      title: '弹出控件',
+      description: '将控件值移入其连接的输入节点'
     }
   ];
 }
@@ -139,7 +139,7 @@ export function MenuLegend({ onBack }: MenuLegendProps) {
 
   return (
     <div className="flex flex-col h-full">
-      <MenuSubPageHeader title="Icon Legend" onBack={onBack} />
+      <MenuSubPageHeader title="图标图例" onBack={onBack} />
 
       <div className="space-y-3 overflow-y-auto flex-1 pb-4">
         {items.map((item) => (

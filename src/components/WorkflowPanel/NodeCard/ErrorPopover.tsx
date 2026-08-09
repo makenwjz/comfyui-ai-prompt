@@ -125,7 +125,7 @@ export function NodeCardErrorPopover({
     >
       <div id={`error-popover-header-${nodeId}`} className="popover-header shrink-0 flex items-center justify-between gap-2 px-3 py-2 border-b border-red-500/40 bg-red-600">
         <span id={`error-popover-title-${nodeId}`} className="popover-title text-sm font-semibold text-white">
-          {isMissing ? 'Missing Node' : `${errors.length} ${errors.length === 1 ? 'Error' : 'Errors'}`}
+          {isMissing ? '缺失节点' : `${errors.length} ${errors.length === 1 ? '错误' : '错误'}`}
         </span>
         <div className="flex items-center gap-1 shrink-0">
           {!isMissing && (
@@ -133,17 +133,17 @@ export function NodeCardErrorPopover({
             type="button"
             onClick={handleCopyClick}
             className="flex items-center gap-1 h-6 px-1.5 text-xs font-medium text-red-100 hover:text-white rounded"
-            aria-label="Copy error to clipboard"
+            aria-label="复制错误到剪贴板"
           >
             {copied ? <CheckIcon className="w-3.5 h-3.5" /> : <ClipboardIcon className="w-3.5 h-3.5" />}
-            <span>{copied ? 'Copied' : 'Copy'}</span>
+            <span>{copied ? 'Copied' : '复制'}</span>
           </button>
           )}
           <button
             type="button"
             onClick={handleCloseClick}
             className="w-6 h-6 flex items-center justify-center text-red-100 hover:text-white rounded"
-            aria-label="Close"
+            aria-label="关闭"
           >
             <CloseIcon className="w-4 h-4" />
           </button>

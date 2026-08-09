@@ -215,12 +215,26 @@ def resolve_model_abs_path(prefix, name):
 def read_lora_description_text(name):
     """Read the sibling ``<model>.txt`` description file for a LoRA model name.
 
-    Returns the file's text (UTF-8, with a sane size cap) or None when there is
-    no sibling .txt / it can't be read. Never raises.
+    The name may or may not carry a model extension (frontends typically send
+    the bare ``folder/name``). Falls back to trying common model extensions so
+    the sibling ``.txt`` is still found. Returns the file's text (UTF-8, with a
+    sane size cap) or None when there is no sibling .txt / it can't be read.
+    Never raises.
     """
     abs_path = resolve_model_abs_path("loras", name)
-    if not abs_path or not os.path.isfile(abs_path):
+    if not abs_path:
         return None
+    if not os.path.isfile(abs_path):
+        # Name without extension — try the common model extensions.
+        resolved = None
+        for ext in (".safetensors", ".ckpt", ".pt", ".pth", ".bin", ".sft"):
+            candidate = os.path.realpath(abs_path + ext)
+            if os.path.isfile(candidate):
+                resolved = candidate
+                break
+        if resolved is None:
+            return None
+        abs_path = resolved
     txt_path = os.path.splitext(abs_path)[0] + ".txt"
     if not os.path.isfile(txt_path):
         return None

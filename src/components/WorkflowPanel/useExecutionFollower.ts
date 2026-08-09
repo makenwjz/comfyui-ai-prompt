@@ -66,7 +66,7 @@ export function useExecutionFollower(visible: boolean): void {
     }
 
     revealNodeWithParents(executionItemKey);
-    requestAnimationFrame(() => scrollToNode(executionItemKey, "Running"));
+    requestAnimationFrame(() => scrollToNode(executionItemKey, '运行中'));
     return true;
   }, [
     executingNodeHierarchicalKey,

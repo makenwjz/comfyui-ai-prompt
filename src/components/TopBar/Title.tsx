@@ -44,7 +44,7 @@ export function TopBarTitle({
         {mode === 'workflow'
           ? (hasWorkflow ? nodeCountLabel : ' ')
           : mode === 'queue'
-            ? `${historyLength} ${historyLength === 1 ? 'run' : 'runs'}${pendingLength > 0 ? ` (${pendingLength} pending)` : ''}`
+            ? `${historyLength} 次运行${pendingLength > 0 ? `（${pendingLength} 排队中）` : ''}`
             : ' '}
       </p>
     </div>

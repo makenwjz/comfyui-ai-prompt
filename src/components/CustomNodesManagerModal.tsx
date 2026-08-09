@@ -246,7 +246,7 @@ export function CustomNodesManagerModal({
     } catch (err) {
       // If we already painted from cache, a background refresh failure is silent.
       if (!hadCache) {
-        setError(err instanceof Error ? err.message : 'Failed to load custom nodes');
+        setError(err instanceof Error ? err.message : '加载自定义节点失败');
       }
     } finally {
       setLoading(false);
@@ -415,7 +415,7 @@ export function CustomNodesManagerModal({
     setVisibleCount(CUSTOM_NODE_PAGE_SIZE);
     if (listScrollRef.current) listScrollRef.current.scrollTop = 0;
   }, [visibleRows]);
-  const selectedFilterLabel = CUSTOM_NODE_FILTERS.find((item) => item.value === filter)?.label ?? 'All';
+  const selectedFilterLabel = CUSTOM_NODE_FILTERS.find((item) => item.value === filter)?.label ?? '全部';
   const filterWidth = Math.min(Math.max(selectedFilterLabel.length * 7.5 + 76, 112), 230);
 
   const handleFilterChange = (value: CustomNodeFilterValue) => {
@@ -435,7 +435,7 @@ export function CustomNodesManagerModal({
       setMessage('Custom node installed. Restart ComfyUI to apply changes.');
       await loadBaseData({ force: true });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to install via Git URL');
+      setError(err instanceof Error ? err.message : '通过 Git URL 安装失败');
     } finally {
       setActionLoading(null);
     }
@@ -495,7 +495,7 @@ export function CustomNodesManagerModal({
   return createPortal(
     <div ref={modalRef} className="fixed inset-0 z-[2600] bg-slate-950 flex flex-col safe-area-top text-slate-100">
       <FullscreenModalHeader
-        title="Custom nodes"
+        title="自定义节点"
         onClose={onClose}
         headerActions={
           needsRestart ? (
@@ -519,8 +519,8 @@ export function CustomNodesManagerModal({
               type="search"
               value={keywords}
               onChange={(event) => setKeywords(event.target.value)}
-              placeholder="Search custom nodes"
-              aria-label="Search custom nodes"
+              placeholder="搜索自定义节点"
+              aria-label="搜索自定义节点"
               className="w-full h-11 rounded-lg border border-white/10 bg-slate-950/80 pl-10 pr-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25"
             />
           </div>
@@ -528,7 +528,7 @@ export function CustomNodesManagerModal({
             <FunnelIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
             <select
               value={filter}
-              aria-label="Filter custom nodes"
+              aria-label="筛选自定义节点"
               onChange={(event) => handleFilterChange(event.target.value as CustomNodeFilterValue)}
               className="w-full h-11 appearance-none rounded-lg border border-white/10 bg-slate-950/80 pl-9 pr-9 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25"
             >
@@ -615,9 +615,9 @@ export function CustomNodesManagerModal({
           fullscreen
           title={`Uninstall ${rowTitle(uninstallTarget)}?`}
           actions={[
-            { label: 'Cancel', onClick: () => setUninstallTarget(null) },
+            { label: '取消', onClick: () => setUninstallTarget(null) },
             {
-              label: 'Uninstall',
+              label: '卸载',
               variant: 'danger',
               autoFocus: true,
               onClick: () => {
@@ -724,7 +724,7 @@ function CustomNodeCard({
                   {action.label}
                 </button>
               )) : (
-                <div className="px-3 py-2 text-sm text-slate-400">No actions</div>
+                <div className="px-3 py-2 text-sm text-slate-400">无操作</div>
               )}
             </div>
           )}

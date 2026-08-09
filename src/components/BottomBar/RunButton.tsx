@@ -65,7 +65,7 @@ export function RunButton() {
         disabled={isStopping}
         className="flex-1 py-3 px-6 rounded-xl font-semibold text-lg min-h-[48px] transition-all bg-red-500 text-white active:bg-red-600 disabled:opacity-70"
       >
-        {isStopping ? 'Stopping...' : 'Stop'}
+        {isStopping ? '停止中…' : '停止'}
       </button>
     );
   }
@@ -77,7 +77,7 @@ export function RunButton() {
       aria-busy={isLoading}
       // The visible "Queueing..." label is desktop-only (see below), so on a
       // phone the button would otherwise have no accessible name while loading.
-      aria-label={isLoading ? 'Queueing...' : undefined}
+      aria-label={isLoading ? '排队中…' : undefined}
       className={
         `flex-1 py-3 px-6 rounded-xl font-semibold text-lg min-h-[48px] transition-all `
         + (canRun && !isLoading
@@ -95,7 +95,7 @@ export function RunButton() {
           // full label only appears at the desktop breakpoint (lg / 1024px, see
           // DESKTOP_MIN_WIDTH). This avoids the jarring Run -> Queueing... text
           // swap on small screens.
-          <span className="hidden lg:inline">Queueing...</span>
+          <span className="hidden lg:inline">排队中…</span>
         ) : (
           'Run'
         )}

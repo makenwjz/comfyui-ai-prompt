@@ -90,9 +90,9 @@ export function WorkflowMoveDialog({
         </div>
       }
       actions={[
-        { label: 'Cancel', variant: 'secondary', onClick: onClose },
+        { label: '取消', variant: 'secondary', onClick: onClose },
         {
-          label: 'Move here',
+          label: '移动到这里',
           variant: 'primary',
           disabled: !canMove,
           onClick: () => onMove(destinationDirectory),

@@ -7,10 +7,54 @@ export interface AiStatus {
   vision_available?: boolean;
 }
 
+export interface AiConfig {
+  base_url: string;
+  api_key: string;
+  model: string;
+  vision_model: string;
+  max_tokens: number;
+  temperature: number;
+  timeout: number;
+}
+
 export async function fetchAiStatus(): Promise<AiStatus> {
   const response = await fetch(`/mobile/api/ai/status`);
   if (!response.ok) return { configured: false };
   return response.json();
+}
+
+export async function fetchAiConfig(): Promise<AiConfig> {
+  const response = await fetch(`/mobile/api/ai/config`);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || '读取配置失败');
+  return data as AiConfig;
+}
+
+export async function saveAiConfig(
+  patch: Partial<AiConfig>,
+): Promise<AiConfig> {
+  const response = await fetch(`/mobile/api/ai/config`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(patch),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || '保存配置失败');
+  return (data.config as AiConfig) ?? (data as AiConfig);
+}
+
+export async function fetchAiModels(
+  baseUrl?: string,
+  apiKey?: string,
+): Promise<string[]> {
+  const response = await fetch(`/mobile/api/ai/models`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ base_url: baseUrl ?? '', api_key: apiKey ?? '' }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || '获取模型失败');
+  return Array.isArray(data.models) ? (data.models as string[]) : [];
 }
 
 export async function aiGenerate(
