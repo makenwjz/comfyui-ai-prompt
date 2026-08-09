@@ -538,3 +538,15 @@ export async function renameFile(
     throw new Error(error.error || 'Failed to rename file');
   }
 }
+
+export async function fetchLoraDescription(name: string): Promise<string | null> {
+  const params = new URLSearchParams({ name });
+  const response = await fetch(`/mobile/api/lora-description?${params.toString()}`);
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error.error || 'Failed to load LoRA description');
+  }
+  const data = await response.json();
+  const text = data?.description;
+  return typeof text === 'string' && text.trim() ? text : null;
+}

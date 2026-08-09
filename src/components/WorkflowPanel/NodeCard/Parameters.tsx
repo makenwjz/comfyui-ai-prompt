@@ -41,6 +41,10 @@ import {
 } from '@/utils/triggerWordToggle';
 import { resolveWorkflowNodeDisplayName } from '@/utils/subgraphPlaceholderLabels';
 import { FastGroupsBypasserControls } from './FastGroupsBypasserControls';
+import { AiPromptDialog } from '@/components/modals/AiPromptDialog';
+import { SparklesIcon } from '@/components/icons';
+import { appendLoraDescriptionToPositivePrompt } from '@/utils/loraPromptAppend';
+import { modelWidgetKind } from '@/utils/modelWidgetKind';
 
 interface WidgetDescriptor {
   widgetIndex: number;
@@ -142,6 +146,8 @@ export function NodeCardParameters({
   // Pop-out is confirmed via a modal first (it edits the graph), so the button
   // stages the target rather than acting immediately.
   const [popOutTarget, setPopOutTarget] = useState<WidgetDescriptor | null>(null);
+  // Widget whose prompt is being edited through the AI assistant dialog.
+  const [aiWidget, setAiWidget] = useState<WidgetDescriptor | null>(null);
   const workflow = useWorkflowStore((state) => state.workflow);
   const scopeStack = useWorkflowStore((state) => state.scopeStack);
   const confirmPopOut = () => {
@@ -545,11 +551,27 @@ export function NodeCardParameters({
       }
     } else {
       onUpdateNodeWidget(widget.widgetIndex, newValue, widget.name);
+      // Auto-append the chosen LoRA's trigger words (sibling <name>.txt) to the
+      // workflow's positive prompt, when the LoRA is picked from a combo widget.
+      if (
+        typeof newValue === 'string' &&
+        newValue.trim() &&
+        widget.type === 'COMBO' &&
+        modelWidgetKind(widget.name) === 'loras'
+      ) {
+        void appendLoraDescriptionToPositivePrompt({
+          workflow,
+          nodeTypes,
+          loraName: newValue.trim(),
+          updateNodeWidget: (itemKey, widgetIndex, value, widgetName) => {
+            useWorkflowStore.getState().updateNodeWidget(itemKey, widgetIndex, value, widgetName);
+          },
+        });
+      }
     }
   };
 
-  const getWidgetKey = (widget: WidgetDescriptor, prefix: string) => {
-    const options = widget.options;
+  const getWidgetKey = (widget: WidgetDescriptor, prefix: string) => {    const options = widget.options;
     let entryIndex: number | null = null;
     if (options && typeof options === 'object' && !Array.isArray(options)) {
       const rawEntry = (options as { entryIndex?: unknown }).entryIndex;
@@ -654,13 +676,46 @@ export function NodeCardParameters({
     handleWidgetChange(widget)(newValue);
   };
 
+  // A widget whose string value is a prompt (CLIPTextEncode text, wildcard text,
+  // etc.) gets an AI assistant affordance.
+  const isPromptWidget = (widget: WidgetDescriptor): boolean => {
+    const type = String(widget.type ?? '').toUpperCase();
+    if (type !== 'STRING') return false;
+    const name = widget.name.toLowerCase();
+    if (name === 'text' || name === 'prompt' || name === 'wildcard_text') return true;
+    return name.includes('prompt') || name.includes('text_');
+  };
+
+  // Build a compact context string describing the models/LoRAs present in the
+  // workflow so the AI can use their names/trigger words.
+  const buildAiContext = (): string => {
+    if (!workflow || !Array.isArray(workflow.nodes)) return '';
+    const seen = new Set<string>();
+    for (const n of workflow.nodes) {
+      if (!Array.isArray(n.widgets_values)) continue;
+      n.widgets_values.forEach((value) => {
+        if (typeof value !== 'string' || !value.trim()) return;
+        const trimmed = value.trim();
+        if (/\.(safetensors|ckpt|sft|pt|pth|bin)$/i.test(trimmed)) seen.add(trimmed);
+      });
+    }
+    if (seen.size === 0) return '';
+    return `Workflow 中已加载的模型/LoRA: ${Array.from(seen).join(', ')}`;
+  };
+
+  const handleAiApply = (newPrompt: string) => {
+    if (!aiWidget) return;
+    onUpdateNodeWidget(aiWidget.widgetIndex, newPrompt, aiWidget.name);
+    setAiWidget(null);
+  };
+
   if (!showParameters && !isFastGroupsBypasser && !showFastGroupConfig) return null;
 
   return (
     <div className={`node-parameters ${hasOutputsBelow ? 'mb-2' : ''}`}>
       <div className="parameters-section-header grid grid-cols-[1fr_auto_1fr] items-center gap-2 mb-1.5 text-xs uppercase tracking-wide text-slate-500">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="shrink-0">Parameters</span>
+          <span className="shrink-0">参数</span>
           <span className="h-px min-w-0 flex-1 bg-slate-700" aria-hidden="true" />
         </div>
         <SectionFoldButton
@@ -873,12 +928,12 @@ export function NodeCardParameters({
                               const widgetOptions = applyCrLoraComboDisplayOptions(widget);
                               const displayName = (() => {
                                 const base = groupMeta?.base ?? '';
-                                if (base.includes('lora_name')) return 'Selected LoRA';
-                                if (base.includes('model_weight')) return 'Model Strength';
+                                if (base.includes('lora_name')) return '选中的 LoRA';
+                                if (base.includes('model_weight')) return '模型强度';
                                 if (base.includes('clip_weight')) return 'Clip Strength';
                                 return widget.name;
                               })();
-                              // Widget is renamed for display ("Selected LoRA"), so
+                              // Widget is renamed for display ('选中的 LoRA'), so
                               // tell WidgetControl it's a lora picker explicitly.
                               const crModelKind = (groupMeta?.base ?? '').includes('lora_name')
                                 ? 'loras'
@@ -944,6 +999,17 @@ export function NodeCardParameters({
                     onTogglePin={canPinWidget(inputWidget.type, inputWidget.name) ? () => toggleWidgetPin(inputWidget.widgetIndex, inputWidget.name, inputWidget.type, inputWidget.options) : undefined}
                     hasError={errorInputNames.has(inputWidget.name)}
                     isPromoted={isPromotedWidget(inputWidget.name)}
+                    labelAccessory={isPromptWidget(inputWidget) ? (
+                      <button
+                        type="button"
+                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); setAiWidget(inputWidget); }}
+                        aria-label={`用 AI 编辑 "${inputWidget.name}"`}
+                        title="AI 提示词助手"
+                        className="widget-ai-button inline-flex items-center gap-0.5 text-slate-400 hover:text-cyan-300 active:scale-95"
+                      >
+                        <SparklesIcon className="h-3.5 w-3.5" />
+                      </button>
+                    ) : undefined}
                   />
                 </div>
               ))}
@@ -963,22 +1029,37 @@ export function NodeCardParameters({
                       onTogglePin={canPinWidget(widget.type, widget.name) ? () => toggleWidgetPin(widget.widgetIndex, widget.name, widget.type, widget.options) : undefined}
                       hasError={errorInputNames.has(widget.name)}
                       isPromoted={isPromotedWidget(widget.name)}
-                      labelAccessory={canPopOut ? (
-                        <button
-                          type="button"
-                          onClick={(e) => { e.preventDefault(); e.stopPropagation(); setPopOutTarget(widget); }}
-                          aria-label={`Pop "${widget.name}" out into a connected input node`}
-                          title="Pop out into a connected input node"
-                          className="widget-popout-button inline-flex items-center gap-0.5 text-slate-400 hover:text-cyan-300 active:scale-95"
-                        >
-                          {/* A dotted circle (the new connection the value pops
-                              into) with the arrow pointing left at its center. */}
-                          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-3.5 w-3.5">
-                            <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="0.5 6.5" />
-                          </svg>
-                          <ArrowToDownRightIcon className="w-4 h-4 rotate-90" />
-                        </button>
-                      ) : undefined}
+                      labelAccessory={(
+                        <span className="inline-flex items-center gap-1">
+                          {isPromptWidget(widget) && (
+                            <button
+                              type="button"
+                              onClick={(e) => { e.preventDefault(); e.stopPropagation(); setAiWidget(widget); }}
+                              aria-label={`用 AI 编辑 "${widget.name}"`}
+                              title="AI 提示词助手"
+                              className="widget-ai-button inline-flex items-center text-slate-400 hover:text-cyan-300 active:scale-95"
+                            >
+                              <SparklesIcon className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                          {canPopOut ? (
+                            <button
+                              type="button"
+                              onClick={(e) => { e.preventDefault(); e.stopPropagation(); setPopOutTarget(widget); }}
+                              aria-label={`Pop "${widget.name}" out into a connected input node`}
+                              title="弹出为连接的输入节点"
+                              className="widget-popout-button inline-flex items-center gap-0.5 text-slate-400 hover:text-cyan-300 active:scale-95"
+                            >
+                              {/* A dotted circle (the new connection the value pops
+                                  into) with the arrow pointing left at its center. */}
+                              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-3.5 w-3.5">
+                                <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="0.5 6.5" />
+                              </svg>
+                              <ArrowToDownRightIcon className="w-4 h-4 rotate-90" />
+                            </button>
+                          ) : undefined}
+                        </span>
+                      )}
                     />
                   </div>
                 );
@@ -1012,12 +1093,21 @@ export function NodeCardParameters({
       {popOutTarget && (
         <Dialog
           onClose={() => setPopOutTarget(null)}
-          title="Pop out into an input node?"
+          title="弹出为输入节点？"
           description={`This creates a new primitive node for "${popOutTarget.name}" directly above this node and connects it to the input. The current value is kept.`}
           actions={[
-            { label: 'Cancel', onClick: () => setPopOutTarget(null), variant: 'secondary' },
-            { label: 'Pop out', onClick: confirmPopOut, variant: 'primary', autoFocus: true },
+            { label: '取消', onClick: () => setPopOutTarget(null), variant: 'secondary' },
+            { label: '弹出', onClick: confirmPopOut, variant: 'primary', autoFocus: true },
           ]}
+        />
+      )}
+      {aiWidget && (
+        <AiPromptDialog
+          open
+          currentPrompt={typeof aiWidget.value === 'string' ? aiWidget.value : ''}
+          context={buildAiContext()}
+          onClose={() => setAiWidget(null)}
+          onApply={handleAiApply}
         />
       )}
     </div>

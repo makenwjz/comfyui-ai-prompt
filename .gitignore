@@ -34,3 +34,8 @@ __pycache__
 # Legacy root-level runtime cache copies (now migrated to .cache/ or user data) —
 # ignored so a runtime write at the extension root can't be re-committed.
 /*_cache.json
+
+# AI endpoint credentials (base_url / api_key / model) — never commit.
+ai_config.json
+# Machine-local alternative used when ai_config.json is absent.
+ai_config.local.json

@@ -191,6 +191,46 @@ def _sidecar_path(model_path):
     return os.path.splitext(model_path)[0] + ".metadata.json"
 
 
+def resolve_model_abs_path(prefix, name):
+    """Resolve a user-supplied relative model name to a safe absolute path.
+
+    ``name`` is the combo value a user picks (e.g. ``sub/dir/my_lora.safetensors``),
+    which may live under any of the prefix's folder roots. Returns an absolute
+    path (unchecked) or None when the name escapes every root.
+    """
+    if not prefix or not name:
+        return None
+    if os.path.isabs(name):
+        return None
+    normalized = os.path.normpath(name)
+    if normalized.startswith("..") or normalized.startswith("/"):
+        return None
+    for root, _sub_type in _folder_roots(prefix):
+        candidate = os.path.realpath(os.path.join(root, normalized))
+        if candidate.startswith(os.path.realpath(root) + os.sep) or candidate == os.path.realpath(root):
+            return candidate
+    return None
+
+
+def read_lora_description_text(name):
+    """Read the sibling ``<model>.txt`` description file for a LoRA model name.
+
+    Returns the file's text (UTF-8, with a sane size cap) or None when there is
+    no sibling .txt / it can't be read. Never raises.
+    """
+    abs_path = resolve_model_abs_path("loras", name)
+    if not abs_path or not os.path.isfile(abs_path):
+        return None
+    txt_path = os.path.splitext(abs_path)[0] + ".txt"
+    if not os.path.isfile(txt_path):
+        return None
+    try:
+        with open(txt_path, "r", encoding="utf-8", errors="replace") as handle:
+            return handle.read(65536)
+    except OSError:
+        return None
+
+
 def _load_sidecar(model_path):
     path = _sidecar_path(model_path)
     if not os.path.isfile(path):

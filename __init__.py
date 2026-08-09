@@ -36,6 +36,7 @@ _mobile_app_push = _import_module('mobile_app_push')
 _mobile_push_prefs = _import_module('mobile_push_prefs')
 # General per-server frontend preferences (e.g. autocomplete opt-in).
 _mobile_app_prefs = _import_module('mobile_app_prefs')
+_ai_assist = _import_module('ai_assist')
 list_files = _file_utils.list_files
 entry_matches_name_or_path = _file_utils.entry_matches_name_or_path
 _is_within_dir = _file_utils.is_within_dir
@@ -45,6 +46,9 @@ extract_workflow_from_metadata = _mobile_metadata.extract_workflow_from_metadata
 get_cached_prompt_text = _mobile_metadata.get_cached_prompt_text
 MetadataPathError = _mobile_metadata.MetadataPathError
 build_restart_exec_args = _restart_utils.build_restart_exec_args
+
+# Serve the desktop-UI extension (mask button inside CLIP Text Encode widgets)
+WEB_DIRECTORY = "./desktop_web"
 
 # Define the path to the built frontend files
 EXTENSION_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -1383,6 +1387,107 @@ def setup_mobile_route():
         except Exception:
             return web.Response(status=500)
 
+    async def api_lora_description(request):
+        # Returns the sibling "<model>.txt" description for a selected LoRA, so
+        # the frontend can auto-append its trigger words to the positive prompt.
+        try:
+            name = request.query.get('name', '')
+            if not name:
+                return web.json_response({"description": None})
+            loop = asyncio.get_event_loop()
+            text = await loop.run_in_executor(
+                None, _model_metadata.read_lora_description_text, name
+            )
+            return web.json_response({"description": text})
+        except Exception as e:
+            return web.json_response({"error": str(e)}, status=500)
+
+    async def api_ai_status(request):
+        return web.json_response(_ai_assist.get_status())
+
+    async def api_ai_config_get(request):
+        return web.json_response(_ai_assist.load_config_for_edit())
+
+    async def api_ai_config_set(request):
+        try:
+            body = await request.json()
+        except Exception:
+            return web.json_response({"error": "Request body must be JSON"}, status=400)
+        data, error = _ai_assist.save_config(body)
+        if error:
+            return web.json_response({"error": error}, status=400)
+        return web.json_response({"ok": True, "config": data})
+
+    async def api_ai_models(request):
+        try:
+            body = await request.json()
+            base_url = str(body.get('base_url', ''))
+            api_key = str(body.get('api_key', ''))
+        except Exception:
+            base_url, api_key = "", ""
+        models, error = await asyncio.get_event_loop().run_in_executor(
+            None, _ai_assist.list_models, base_url, api_key
+        )
+        if error:
+            return web.json_response({"error": error}, status=502)
+        return web.json_response({"models": models or []})
+
+    async def api_ai_generate(request):
+        try:
+            body = await request.json()
+            idea = str(body.get('idea', ''))
+            context = str(body.get('context', ''))
+            loop = asyncio.get_event_loop()
+            prompt, error = await loop.run_in_executor(
+                None, _ai_assist.generate_prompt, idea, context
+            )
+            if error:
+                return web.json_response({"error": error}, status=502)
+            return web.json_response({"prompt": prompt})
+        except Exception as e:
+            return web.json_response({"error": str(e)}, status=500)
+
+    async def api_ai_analyze_image(request):
+        try:
+            body = await request.json()
+            path = str(body.get('path', ''))
+            if not path:
+                return web.json_response({"error": "missing path"}, status=400)
+            abs_path = os.path.realpath(path)
+            output_root = os.path.realpath(folder_paths.get_output_directory())
+            input_root = os.path.realpath(folder_paths.get_input_directory())
+            in_output = _is_within_dir(output_root, abs_path)
+            in_input = _is_within_dir(input_root, abs_path)
+            if not (in_output or in_input):
+                return web.json_response({"error": "forbidden path"}, status=403)
+            if not os.path.isfile(abs_path):
+                return web.json_response({"error": "file not found"}, status=404)
+            loop = asyncio.get_event_loop()
+            analysis, error = await loop.run_in_executor(
+                None, _ai_assist.analyze_image, abs_path
+            )
+            if error:
+                return web.json_response({"error": error}, status=502)
+            return web.json_response({"analysis": analysis})
+        except Exception as e:
+            return web.json_response({"error": str(e)}, status=500)
+
+    async def api_ai_rewrite(request):
+        try:
+            body = await request.json()
+            current = str(body.get('current_prompt', ''))
+            analysis = str(body.get('analysis', ''))
+            instruction = str(body.get('instruction', ''))
+            loop = asyncio.get_event_loop()
+            prompt, error = await loop.run_in_executor(
+                None, _ai_assist.rewrite_prompt, current, analysis, instruction
+            )
+            if error:
+                return web.json_response({"error": error}, status=502)
+            return web.json_response({"prompt": prompt})
+        except Exception as e:
+            return web.json_response({"error": str(e)}, status=500)
+
     async def api_models_fetch_all(request):
         try:
             prefix = request.match_info.get('prefix', '')
@@ -1616,6 +1721,14 @@ def setup_mobile_route():
     mobile_app.router.add_get('/api/models/{prefix}/list', api_models_list)
     mobile_app.router.add_post('/api/models/{prefix}/fetch-all-civitai', api_models_fetch_all)
     mobile_app.router.add_get('/api/models/{prefix}/fetch-status', api_models_fetch_status)
+    mobile_app.router.add_get('/api/lora-description', api_lora_description)
+    mobile_app.router.add_get('/api/ai/status', api_ai_status)
+    mobile_app.router.add_get('/api/ai/config', api_ai_config_get)
+    mobile_app.router.add_post('/api/ai/config', api_ai_config_set)
+    mobile_app.router.add_post('/api/ai/models', api_ai_models)
+    mobile_app.router.add_post('/api/ai/generate', api_ai_generate)
+    mobile_app.router.add_post('/api/ai/analyze-image', api_ai_analyze_image)
+    mobile_app.router.add_post('/api/ai/rewrite', api_ai_rewrite)
     # Handler to serve index.html for SPA routing (non-API routes only)
     async def serve_index(request):
         # Don't serve index.html for API routes. request.path is the full path
