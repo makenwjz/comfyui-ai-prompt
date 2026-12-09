@@ -4,6 +4,8 @@
 
 # ComfyUI AI Prompt Assistant
 
+[**简体中文**](README.md) · [**English**](README.en.md)
+
 AI 提示词助手 —— 为 [ComfyUI](https://github.com/comfyanonymous/ComfyUI) 提供开箱即用的 AI 提示词生成、改写与 LoRA 触发词辅助功能。
 
 本项目基于 [ComfyUI Mobile Frontend](https://github.com/cosmicbuffalo/comfyui-mobile-frontend) 扩展而来，在保留移动端能力的同时，将 AI 助手直接带进了**桌面版工作台**：不用离开画布，点一下文本框左上角的面具图标，即可调用大模型帮你把中文想法变成英文提示词。
